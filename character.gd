@@ -1,6 +1,33 @@
 extends CharacterBody3D
-var speed = 3
-var jump_height = 1
+var speed: float = 3
+var jump_height: float = 1.1
+var max_grab_force: float = 100
+var grabbing: bool = false:
+	set(value):
+		if value == false:
+			pid_x = PID.new(kp, ki, kd)
+			pid_y = PID.new(kp, ki, kd)
+			pid_z = PID.new(kp, ki, kd)
+			pid_rx = PID.new(rkp, rki, rkd)
+			pid_ry = PID.new(rkp, rki, rkd)
+			pid_rz = PID.new(rkp, rki, rkd)
+		grabbing = value
+var grab_range: float = 2.5
+var grabbing_object: RigidBody3D
+var grabbing_offset: Vector3
+var grabbing_rot_offset: Vector3
+var kp = 101
+var ki = 10
+var kd = 10
+var rkp = 0.1
+var rki = 0.5
+var rkd = 1
+var pid_x: PID = PID.new(kp, ki, kd)
+var pid_y: PID = PID.new(kp, ki, kd)
+var pid_z: PID = PID.new(kp, ki, kd)
+var pid_rx: PID = PID.new(rkp, rki, rkd)
+var pid_ry: PID = PID.new(rkp, rki, rkd)
+var pid_rz: PID = PID.new(rkp, rki, rkd)
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -11,15 +38,60 @@ func _process(delta):
 		0,
 		Input.get_axis("forward","backward")
 	)
-	velocity.x = input.rotated(Vector3.UP, rotation.y).x
-	velocity.z = input.rotated(Vector3.UP, rotation.y).z
+	if(Vector2(input.x, input.y).length() > 1):
+		var y = input.y
+		input.y = 0
+		input = input.normalized()
+		input.y = y
+	velocity.x = input.rotated(Vector3.UP, rotation.y).x * speed
+	velocity.z = input.rotated(Vector3.UP, rotation.y).z * speed
 	velocity += get_gravity() * delta
-	print(velocity)	
 	move_and_slide()
-	
+	if(grabbing):
+		var measured = grabbing_object.global_position
+		var desired = $Camera3D/GrabCursor.global_position + grabbing_offset
+		var output = Vector3(
+			pid_x.update(measured.x, desired.x, delta),
+			pid_y.update(measured.y, desired.y, delta),
+			pid_z.update(measured.z, desired.z, delta)
+		)
+		if output.length() > max_grab_force:
+			grabbing = false
+			pass
+		else:
+			grabbing_object.apply_central_force(output)
+		measured = grabbing_object.global_rotation
+		desired = $Camera3D/GrabCursor.global_rotation + grabbing_rot_offset
+		output = Vector3(
+			pid_rx.update(measured.x, desired.x, delta),
+			pid_ry.update(measured.y, desired.y, delta),
+			pid_rz.update(measured.z, desired.z, delta)
+		)
+		print(output.length())
+		if output.length() > max_grab_force:
+			grabbing = false
+		else:
+			grabbing_object.apply_torque(output)
+
 func _input(event):
-	if event.is_action_pressed("jump"):
+	if event.is_action_pressed("jump") && is_on_floor():
 		velocity.y = sqrt(2 * get_gravity().length() * jump_height)
-	if event is InputEventMouseMotion:
+	elif event is InputEventMouseMotion:
 		$Camera3D.rotation.x -= event.relative.y / 1000
 		rotation.y -= event.relative.x / 1000
+		$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
+	elif event.is_action_pressed("grab"):
+		var forward = -$Camera3D.global_basis.z.normalized()
+		var space_state = get_world_3d().direct_space_state
+		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
+		var result = space_state.intersect_ray(query)
+		if result and result["collider"] is RigidBody3D:
+			grabbing_object = result["collider"]
+			grabbing_offset = result["collider"].position - result["position"]
+			grabbing_rot_offset = result["collider"].global_rotation - $Camera3D/GrabCursor.global_rotation
+			$Camera3D/GrabCursor.global_position = result["position"]
+			grabbing = true
+	elif event.is_action_released("grab"):
+		grabbing = false
+		grabbing_object = null
+		grabbing_offset = Vector3(0,0,0)

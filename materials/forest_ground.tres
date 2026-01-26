@@ -20,6 +20,4 @@ ao_texture = ExtResource("2_8352e")
 heightmap_enabled = true
 heightmap_scale = 1.0
 heightmap_texture = ExtResource("3_to55k")
-uv1_triplanar = true
-uv2_triplanar = true
 texture_filter = 2
