@@ -17,6 +17,7 @@ var grabbing: bool = false:
 			pid_ry = PID.new(rkp, rki, rkd)
 			pid_rz = PID.new(rkp, rki, rkd)
 		$Camera3D/GrabCursor.visible = value
+		$Camera3D/GrabCursor.rotation = Vector3(0,0,0)
 		grabbing = value
 var grab_range: float = 2.5
 var grabbing_object: RigidBody3D
@@ -24,9 +25,9 @@ var grabbing_point: Node3D
 var kp = 100
 var ki = 50
 var kd = 20
-var rkp = 0.2
-var rki = 0
-var rkd = 0.5
+var rkp = 0.3
+var rki = 0.1
+var rkd = 0.7
 var pid_x: PID = PID.new(kp, ki, kd)
 var pid_y: PID = PID.new(kp, ki, kd)
 var pid_z: PID = PID.new(kp, ki, kd)
@@ -85,9 +86,13 @@ func _input(event):
 	if event.is_action_pressed("jump") && is_on_floor():
 		velocity.y = sqrt(2 * get_gravity().length() * jump_height)
 	elif event is InputEventMouseMotion:
-		$Camera3D.rotation.x -= event.relative.y / 1000
-		rotation.y -= event.relative.x / 1000
-		$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
+		if Input.is_action_pressed("rotate") and grabbing:
+			$Camera3D/GrabCursor.global_rotate($Camera3D.basis.x, -event.relative.y / 1000)
+			$Camera3D/GrabCursor.global_rotate($Camera3D.basis.y, -event.relative.x / 1000)
+		else:
+			$Camera3D.rotation.x -= event.relative.y / 1000
+			rotation.y -= event.relative.x / 1000
+			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
 	elif event.is_action_pressed("grab"):
 		var forward = -$Camera3D.global_basis.z.normalized()
 		var space_state = get_world_3d().direct_space_state
@@ -105,3 +110,9 @@ func _input(event):
 	elif event.is_action_released("grab"):
 		if grabbing:
 			grabbing = false
+	elif event.is_action("away"):
+		$Camera3D/GrabCursor.position.z -= 0.1
+		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)
+	elif event.is_action("near"):
+		$Camera3D/GrabCursor.position.z += 0.1
+		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)

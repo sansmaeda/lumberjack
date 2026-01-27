@@ -90,7 +90,6 @@ mesh = SubResource("BoxMesh_vef74")
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22155, 1.9134407, 0)
 rotation_edit_mode = 1
-mass = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
 shape = SubResource("BoxShape3D_80nbo")
@@ -133,5 +132,5 @@ text = "60"
 script = ExtResource("4_fc0e3")
 
 [node name="Tree" parent="." instance=ExtResource("5_hve3p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9317381, 1.7222117, 6.49769)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.932, 0.5, 6.498)
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_gvmkm"), SubResource("Resource_215e1")])
