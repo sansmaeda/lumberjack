@@ -6,6 +6,9 @@ var max_grab_torque: float = 5
 var grabbing: bool = false:
 	set(value):
 		if value == false:
+			grabbing_object = null
+			grabbing_point.queue_free()
+			grabbing_point = null
 			pid_x = PID.new(kp, ki, kd)
 			pid_y = PID.new(kp, ki, kd)
 			pid_z = PID.new(kp, ki, kd)
@@ -20,11 +23,12 @@ var kp = 101
 var ki = 10
 var kd = 10
 var rkp = 0.2
-var rki = 0.2
+var rki = 0
 var rkd = 0.5
 var pid_x: PID = PID.new(kp, ki, kd)
 var pid_y: PID = PID.new(kp, ki, kd)
 var pid_z: PID = PID.new(kp, ki, kd)
+var pid_r: PID = PID.new(rkp, rki, rkd)
 var pid_rx: PID = PID.new(rkp, rki, rkd)
 var pid_ry: PID = PID.new(rkp, rki, rkd)
 var pid_rz: PID = PID.new(rkp, rki, rkd)
@@ -50,6 +54,7 @@ func _process(delta):
 
 func _physics_process(delta):
 	if(grabbing):
+		#Position
 		var measured = grabbing_point.global_position
 		var desired = $Camera3D/GrabCursor.global_position
 		var output = Vector3(
@@ -60,19 +65,19 @@ func _physics_process(delta):
 		if output.length() > max_grab_force:
 			output = output.normalized() * max_grab_force
 		grabbing_object.apply_central_force(output)
-		measured = grabbing_point.global_rotation
-		desired = $Camera3D/GrabCursor.global_rotation
-	#	if abs(desired.y-measured.y) > PI and sign(desired.y) != sign(measured.y):
-	#		desired.y += PI*2*sign(measured.y)
-		output = Vector3(
-			pid_rx.update(measured.x, desired.x, delta),
-			pid_ry.update(measured.y, desired.y, delta),
-			pid_rz.update(measured.z, desired.z, delta)
+		#Rotation
+		measured = grabbing_point.global_basis
+		desired = $Camera3D/GrabCursor.global_basis
+		var error: Basis = measured.inverse() * desired
+		var axis: Vector3 = error.get_rotation_quaternion().get_axis()
+		var angle: float = error.get_rotation_quaternion().get_angle()
+		var angular_error: Vector3 = axis * angle
+		var torque= Vector3(
+			pid_rx.update(0, angular_error.x, delta),
+			pid_ry.update(0, angular_error.y, delta),
+			pid_rz.update(0, angular_error.z, delta)
 		)
-		print("M: ",round(measured.y*10)/10,"	D: ", round(desired.y*10)/10,"	Rot Force: ",output.length(),"	Diff: ",fmod(desired.y-measured.y,PI))
-		if output.length() > max_grab_torque:
-			output = output.normalized() * max_grab_torque
-		grabbing_object.apply_torque(output)
+		grabbing_object.apply_torque(grabbing_object.global_transform.basis * torque)
 
 func _input(event):
 	if event.is_action_pressed("jump") && is_on_floor():
@@ -97,6 +102,3 @@ func _input(event):
 	elif event.is_action_released("grab"):
 		if grabbing:
 			grabbing = false
-			grabbing_object = null
-			grabbing_point.queue_free()
-			grabbing_point = null
