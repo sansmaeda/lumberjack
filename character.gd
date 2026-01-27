@@ -10,6 +10,12 @@ var grabbing: bool = false:
 			grabbing_object = null
 			grabbing_point.queue_free()
 			grabbing_point = null
+			pid_x.queue_free()
+			pid_y.queue_free()
+			pid_z.queue_free()
+			pid_rx.queue_free()
+			pid_ry.queue_free()
+			pid_rz.queue_free()
 			pid_x = PID.new(kp, ki, kd)
 			pid_y = PID.new(kp, ki, kd)
 			pid_z = PID.new(kp, ki, kd)
@@ -20,6 +26,7 @@ var grabbing: bool = false:
 		$Camera3D/GrabCursor.rotation = Vector3(0,0,0)
 		grabbing = value
 var grab_range: float = 2.5
+var drop_range: float = 0.5
 var grabbing_object: RigidBody3D
 var grabbing_point: Node3D
 var kp = 100
@@ -81,8 +88,11 @@ func _physics_process(delta):
 			pid_rz.update(0, angular_error.z, delta)
 		)
 		grabbing_object.apply_torque(grabbing_object.global_transform.basis * torque)
+		if grabbing_point.global_position.distance_to($Camera3D/GrabCursor.global_position) - \
+			$Camera3D/GrabCursor.position.z > grab_range + drop_range:
+				grabbing = false
 
-func _input(event):
+func _unhandled_input(event):
 	if event.is_action_pressed("jump") && is_on_floor():
 		velocity.y = sqrt(2 * get_gravity().length() * jump_height)
 	elif event is InputEventMouseMotion:
