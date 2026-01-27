@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqe3tob52wh7q"]
+
+[ext_resource type="Script" uid="uid://xffor6g50mn7" path="res://branch.gd" id="1_mcofe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mcofe"]
+
+[node name="Branch" type="RigidBody3D"]
+script = ExtResource("1_mcofe")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_mcofe")
+
+[node name="Hitbox" type="CollisionShape3D" parent="."]

@@ -1,11 +1,12 @@
 extends CharacterBody3D
 @export var speed: float = 3
 @export var jump_height: float = 1.2
-var max_grab_force: float = 100
+var max_grab_force: float = 500
 var max_grab_torque: float = 5
 var grabbing: bool = false:
 	set(value):
 		if value == false:
+			grabbing_object.can_sleep = true
 			grabbing_object = null
 			grabbing_point.queue_free()
 			grabbing_point = null
@@ -19,9 +20,9 @@ var grabbing: bool = false:
 var grab_range: float = 2.5
 var grabbing_object: RigidBody3D
 var grabbing_point: Node3D
-var kp = 101
-var ki = 10
-var kd = 10
+var kp = 100
+var ki = 50
+var kd = 20
 var rkp = 0.2
 var rki = 0
 var rkd = 0.5
@@ -98,6 +99,7 @@ func _input(event):
 			grabbing_point.global_position = result["position"]
 			grabbing_point.global_rotation = $Camera3D.global_rotation
 			$Camera3D/GrabCursor.global_position = result["position"]
+			grabbing_object.can_sleep = false
 			grabbing = true
 	elif event.is_action_released("grab"):
 		if grabbing:
