@@ -16,6 +16,7 @@ var grabbing: bool = false:
 			pid_rx = PID.new(rkp, rki, rkd)
 			pid_ry = PID.new(rkp, rki, rkd)
 			pid_rz = PID.new(rkp, rki, rkd)
+		$Camera3D/GrabCursor.visible = value
 		grabbing = value
 var grab_range: float = 2.5
 var grabbing_object: RigidBody3D
