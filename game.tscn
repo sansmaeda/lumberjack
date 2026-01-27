@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://dnma22vcfkr55"]
+[gd_scene load_steps=20 format=3 uid="uid://dnma22vcfkr55"]
 
 [ext_resource type="Texture2D" uid="uid://b308aykwgk10c" path="res://textures/forest_ground/forrest_ground_01_diff_1k.jpg" id="1_vef74"]
 [ext_resource type="Material" uid="uid://d0jek0q2dq2q7" path="res://materials/plywood.tres" id="2_7jktm"]
@@ -51,6 +51,10 @@ sky = SubResource("Sky_80nbo")
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_80cx4"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_vef74"]
+radius = 0.01
+height = 0.02
+
 [node name="Game" type="Node3D"]
 
 [node name="Terrain" type="Node3D" parent="."]
@@ -65,6 +69,7 @@ mesh = SubResource("BoxMesh_vef74")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22155, 1.9134407, 0)
+rotation_edit_mode = 1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
 shape = SubResource("BoxShape3D_80nbo")
@@ -96,8 +101,9 @@ shape = SubResource("CylinderShape3D_80cx4")
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
-[node name="GrabCursor" type="Node3D" parent="CharacterBody3D/Camera3D"]
+[node name="GrabCursor" type="MeshInstance3D" parent="CharacterBody3D/Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+mesh = SubResource("SphereMesh_vef74")
 
 [node name="FPS" type="Label" parent="CharacterBody3D"]
 offset_right = 40.0

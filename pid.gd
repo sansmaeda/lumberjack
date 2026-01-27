@@ -4,7 +4,6 @@ class_name PID
 @export var kp: float
 @export var ki: float
 @export var kd: float
-var previous_output: float = 0
 var previous_error: float = 0
 var i: float = 0
 
