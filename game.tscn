@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dnma22vcfkr55"]
+[gd_scene format=3 uid="uid://dnma22vcfkr55"]
 
 [ext_resource type="Texture2D" uid="uid://b308aykwgk10c" path="res://textures/forest_ground/forrest_ground_01_diff_1k.jpg" id="1_vef74"]
 [ext_resource type="Material" uid="uid://d0jek0q2dq2q7" path="res://materials/plywood.tres" id="2_7jktm"]
@@ -75,62 +75,62 @@ branch_count = Vector2i(2, 3)
 inner_material = ExtResource("2_7jktm")
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
-[node name="Game" type="Node3D"]
+[node name="Game" type="Node3D" unique_id=1705245376]
 
-[node name="Terrain" type="Node3D" parent="."]
+[node name="Terrain" type="Node3D" parent="." unique_id=1745975716]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Terrain"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain" unique_id=1349561683]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D" unique_id=3877447]
 shape = SubResource("BoxShape3D_7jktm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/StaticBody3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/StaticBody3D" unique_id=110429218]
 mesh = SubResource("BoxMesh_vef74")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="."]
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1031031163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22155, 1.9134407, 0)
 rotation_edit_mode = 1
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1495243626]
 shape = SubResource("BoxShape3D_80nbo")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=765673685]
 material_override = ExtResource("2_7jktm")
 mesh = SubResource("BoxMesh_e2o6t")
 skeleton = NodePath("../..")
 
-[node name="Sun" type="DirectionalLight3D" parent="."]
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1909294705]
 transform = Transform3D(-4.371139e-08, -0.49999994, 0.86602527, 0, 0.86602527, 0.49999994, -1, 2.1855692e-08, -3.785517e-08, 0, 0, 0)
 shadow_enabled = true
 script = ExtResource("6_vef74")
 time = 300.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1666712909]
 environment = SubResource("Environment_e2o6t")
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="."]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1188055744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.132828, 1.5152328, 2.0628433)
 script = ExtResource("2_e2o6t")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=801431455]
 mesh = ExtResource("8_lc2xo")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=381542418]
 shape = SubResource("CylinderShape3D_80cx4")
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D"]
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1334678157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 
-[node name="GrabCursor" type="MeshInstance3D" parent="CharacterBody3D/Camera3D"]
+[node name="GrabCursor" type="MeshInstance3D" parent="CharacterBody3D/Camera3D" unique_id=670333317]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 mesh = SubResource("SphereMesh_vef74")
 
-[node name="FPS" type="Label" parent="CharacterBody3D"]
+[node name="FPS" type="Label" parent="CharacterBody3D" unique_id=1803703828]
 offset_right = 40.0
 offset_bottom = 23.0
 text = "60"
 script = ExtResource("4_fc0e3")
 
-[node name="Tree" parent="." instance=ExtResource("5_hve3p")]
+[node name="Tree" parent="." unique_id=1577974394 instance=ExtResource("5_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.932, 0.5, 6.498)
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_gvmkm"), SubResource("Resource_215e1")])
