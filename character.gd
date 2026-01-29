@@ -1,8 +1,8 @@
 extends CharacterBody3D
 var speed: float = 3
 var jump_height: float = 1.2
-var max_grab_force: float = 500
-var max_grab_torque: float = 5
+var max_grab_force: float = 400
+var max_grab_torque: float = 75
 var grabbing: bool = false:
 	set(value):
 		if value == false:
@@ -24,9 +24,9 @@ var drop_range: float = 0.5
 var grabbing_object: RigidBody3D
 var grabbing_point: Node3D
 var kp = 100
-var ki = 0
-var kd = 20
-var rkp = 30
+var ki = 10
+var kd = 30
+var rkp = 100
 var rkd = 10
 var pid_x: PID = PID.new(kp, ki, kd)
 var pid_y: PID = PID.new(kp, ki, kd)
@@ -76,6 +76,9 @@ func _physics_process(delta):
 		var torque = Vector3.ZERO
 		torque += angular_error * rkp
 		torque -= grabbing_object.angular_velocity * rkd
+		if torque.length() > max_grab_torque:
+			print(torque.length())
+			torque = torque.normalized() * max_grab_torque
 		grabbing_object.apply_torque(torque)
 		if grabbing_point.global_position.distance_to($Camera3D/GrabCursor.global_position) - \
 			$Camera3D/GrabCursor.position.z > grab_range + drop_range:

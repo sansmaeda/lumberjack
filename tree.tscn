@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://0smkk3iygctt"]
+[gd_scene format=3 uid="uid://0smkk3iygctt"]
 
 [ext_resource type="Script" uid="uid://ckuhq7jrl3q7n" path="res://tree.gd" id="1_brfkd"]
 [ext_resource type="Material" uid="uid://50ophr46ot12" path="res://materials/forest_ground.tres" id="2_d2g23"]
@@ -12,9 +12,6 @@ bark_material = ExtResource("2_d2g23")
 inner_material = ExtResource("3_44ud8")
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
-[node name="Tree" type="Node3D"]
+[node name="Tree" type="Node3D" unique_id=1004268502]
 script = ExtResource("1_brfkd")
-layers = Array[Object]([SubResource("Resource_gvmkm")])
-
-[node name="Camera3D" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.3269796)
+layers = Array[ExtResource("2_nnvrw")]([SubResource("Resource_gvmkm")])
