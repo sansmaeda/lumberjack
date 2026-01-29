@@ -24,7 +24,7 @@ var drop_range: float = 0.5
 var grabbing_object: RigidBody3D
 var grabbing_point: Node3D
 var kp = 100
-var ki = 10
+var ki = 20
 var kd = 30
 var rkp = 100
 var rkd = 10
@@ -87,6 +87,19 @@ func _physics_process(delta):
 func _unhandled_input(event):
 	if event.is_action_pressed("jump") && is_on_floor():
 		velocity.y = sqrt(2 * get_gravity().length() * jump_height)
+	elif event.is_action_pressed("temp_cut"):
+		var forward = -$Camera3D.global_basis.z.normalized()
+		var space_state = get_world_3d().direct_space_state
+		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
+		var result = space_state.intersect_ray(query)
+		if result and result["collider"] is Branch:
+			var branch_bottom = result["collider"].global_position - result["collider"].global_basis.y * result["collider"].length/2
+			var branch_top = result["collider"].global_position + result["collider"].global_basis.y * result["collider"].length/2
+			var c = result["position"]
+			var branch_vector = branch_top - branch_bottom
+			var point = c - branch_bottom
+			var t = point.dot(branch_vector) / branch_vector.length_squared()
+			result["collider"].damage(t, 1)
 	elif event is InputEventMouseMotion:
 		if Input.is_action_pressed("rotate") and grabbing:
 			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.x, -event.relative.y / 1000)
@@ -95,7 +108,7 @@ func _unhandled_input(event):
 			$Camera3D.rotation.x -= event.relative.y / 1000
 			rotation.y -= event.relative.x / 1000
 			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
-	elif event.is_action_pressed("grab"):
+	elif event.is_action_pressed("interact"):
 		var forward = -$Camera3D.global_basis.z.normalized()
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
@@ -109,7 +122,7 @@ func _unhandled_input(event):
 			$Camera3D/GrabCursor.global_position = result["position"]
 			grabbing_object.can_sleep = false
 			grabbing = true
-	elif event.is_action_released("grab"):
+	elif event.is_action_released("interact"):
 		if grabbing:
 			grabbing = false
 	elif event.is_action("away"):
