@@ -1,11 +1,11 @@
 extends Node3D
 
+enum {GROWING, DONE}
 @export var variance_angle: Vector3 = Vector3(0.5,0.5,0.5)
 @export var layers: Array[TreeLayer]
 @export var timer_range: Vector2 = Vector2(1,5)
-var growth: int = 0
+var _growth: int = 0
 var status: int = GROWING
-enum {GROWING, DONE}
 var branch_scene: PackedScene = load("res://branch.tscn")
 
 func _ready():
@@ -18,13 +18,13 @@ func full_grow():
 func grow():
 	if !status == GROWING:
 		return
-	elif growth >= layers.size():
+	elif _growth >= layers.size():
 		status = DONE
 		return
-	var layer: TreeLayer = layers[growth]
+	var layer: TreeLayer = layers[_growth]
 	#Find branch spawn points based on current growth
 	var points = [self]
-	for i in growth:
+	for i in _growth:
 		var temp_points: Array[Branch] = []
 		for p in points:
 			for c in p.get_children():
@@ -43,7 +43,7 @@ func grow():
 			branch.rotation = Vector3.UP + Vector3(
 				randf_range(-layer.max_angle, layer.max_angle),
 				randf_range(-layer.max_angle, layer.max_angle),
-				randf_range(-layer.max_angle, layer.max_angle)
+				randf_range(-layer.max_angle, layer.max_angle),
 			)
 			if(p is Branch):
 				branch.global_position += branch.global_basis.y * length/2 + p.global_basis.y * p.length/2
@@ -51,4 +51,4 @@ func grow():
 				branch.position += branch.basis.y * length/2
 			branch.mass = layer.density * length * thickness * thickness
 			branch.freeze = true
-	growth += 1
+	_growth += 1

@@ -46,10 +46,10 @@ size = Vector3(0.5, 4, 0.5)
 material = ExtResource("2_7jktm")
 size = Vector3(0.5, 4, 0.5)
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_mwb40"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc2xo"]
 
 [sub_resource type="Sky" id="Sky_80nbo"]
-sky_material = SubResource("ProceduralSkyMaterial_mwb40")
+sky_material = SubResource("ProceduralSkyMaterial_lc2xo")
 
 [sub_resource type="Environment" id="Environment_e2o6t"]
 background_mode = 2

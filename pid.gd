@@ -1,5 +1,5 @@
-extends Object
 class_name PID
+extends Object
 
 @export var kp: float
 @export var ki: float
