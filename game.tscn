@@ -115,7 +115,7 @@ skeleton = NodePath("../..")
 transform = Transform3D(-4.371139e-08, -0.49999994, 0.86602527, 0, 0.86602527, 0.49999994, -1, 2.1855692e-08, -3.785517e-08, 0, 0, 0)
 shadow_enabled = true
 script = ExtResource("6_vef74")
-time = 300.0
+cycle_time = 300.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1666712909]
 environment = SubResource("Environment_e2o6t")

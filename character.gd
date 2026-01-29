@@ -1,9 +1,24 @@
 extends CharacterBody3D
-var speed: float = 3
-var jump_height: float = 1.2
-var max_grab_force: float = 400
-var max_grab_torque: float = 75
-var grabbing: bool = false:
+## The player character.
+
+## Move speed.
+@export var speed: float = 3
+## Height at the apex of the jump.
+@export var jump_height: float = 1.2
+## Maximum force that the player can apply when grabbing.
+@export var max_grab_force: float = 400
+## Maximum torque that the player can apply when grabbing.
+@export var max_grab_torque: float = 75
+## Range that the player can initiate a grab from.
+var grab_range: float = 2.5
+## Tolerated distance that the player accepts before dropping an object.
+var drop_range: float = 1
+var kp = 100
+var ki = 20
+var kd = 30
+var rkp = 100
+var rkd = 10
+var _grabbing: bool = false:
 	set(value):
 		if value == false:
 			_grabbing_object.can_sleep = true
@@ -18,14 +33,7 @@ var grabbing: bool = false:
 			_pid_z = PID.new(kp, ki, kd)
 			$Camera3D/GrabCursor.rotation = Vector3(0,0,0)
 		$Camera3D/GrabCursor.visible = value
-		grabbing = value
-var grab_range: float = 2.5
-var drop_range: float = 0.5
-var kp = 100
-var ki = 20
-var kd = 30
-var rkp = 100
-var rkd = 10
+		_grabbing = value
 var _grabbing_object: RigidBody3D
 var _grabbing_point: Node3D
 var _pid_x: PID = PID.new(kp, ki, kd)
@@ -43,11 +51,8 @@ func _process(delta):
 		0,
 		Input.get_axis("forward","backward")
 	)
-	if(Vector2(input.x, input.y).length() > 1):
-		var y = input.y
-		input.y = 0
+	if(input.length() > 1):
 		input = input.normalized()
-		input.y = y
 	velocity.x = input.rotated(Vector3.UP, rotation.y).x * speed
 	velocity.z = input.rotated(Vector3.UP, rotation.y).z * speed
 	velocity += get_gravity() * delta
@@ -55,18 +60,18 @@ func _process(delta):
 
 
 func _physics_process(delta):
-	if(grabbing):
+	if(_grabbing):
 		#Position
 		var measured = _grabbing_point.global_position
 		var desired = $Camera3D/GrabCursor.global_position
-		var output = Vector3(
+		var force = Vector3(
 			_pid_x.update(measured.x, desired.x, delta),
 			_pid_y.update(measured.y, desired.y, delta),
 			_pid_z.update(measured.z, desired.z, delta),
 		)
-		if output.length() > max_grab_force:
-			output = output.normalized() * max_grab_force
-		_grabbing_object.apply_central_force(output)
+		if force.length() > max_grab_force:
+			force = force.normalized() * max_grab_force
+		_grabbing_object.apply_central_force(force)
 		
 		#Rotation
 		measured = _grabbing_point.global_basis.get_rotation_quaternion()
@@ -81,13 +86,11 @@ func _physics_process(delta):
 		torque += angular_error * rkp
 		torque -= _grabbing_object.angular_velocity * rkd
 		if torque.length() > max_grab_torque:
-			print(torque.length())
 			torque = torque.normalized() * max_grab_torque
 		_grabbing_object.apply_torque(torque)
 		
-		if _grabbing_point.global_position.distance_to($Camera3D/GrabCursor.global_position) - \
-			$Camera3D/GrabCursor.position.z > grab_range + drop_range:
-				grabbing = false
+		if _grabbing_point.global_position.distance_to($Camera3D/GrabCursor.global_position) > drop_range:
+				_grabbing = false
 
 
 func _unhandled_input(event):
@@ -106,7 +109,7 @@ func _unhandled_input(event):
 			var t = point.dot(branch_vector) / branch_vector.length_squared()
 			result["collider"].damage(t, 0.5)
 	elif event is InputEventMouseMotion:
-		if Input.is_action_pressed("rotate") and grabbing:
+		if Input.is_action_pressed("rotate") and _grabbing:
 			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.x, -event.relative.y / 1000)
 			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.y, -event.relative.x / 1000)
 		else:
@@ -126,10 +129,10 @@ func _unhandled_input(event):
 			_grabbing_point.global_rotation = $Camera3D.global_rotation
 			$Camera3D/GrabCursor.global_position = result["position"]
 			_grabbing_object.can_sleep = false
-			grabbing = true
+			_grabbing = true
 	elif event.is_action_released("interact"):
-		if grabbing:
-			grabbing = false
+		if _grabbing:
+			_grabbing = false
 	elif event.is_action("away"):
 		$Camera3D/GrabCursor.position.z -= 0.1
 		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)

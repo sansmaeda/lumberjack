@@ -1,16 +1,19 @@
 class_name PID
 extends Object
 
-@export var kp: float
-@export var ki: float
-@export var kd: float
-var previous_error: float = 0
+
+var kp: float
+var ki: float
+var kd: float
+var _previous_error: float = 0
 var i: float = 0
+
 
 func _init(kp: float, ki: float, kd: float):
 	self.kp = kp
 	self.ki = ki
 	self.kd = kd
+
 
 func update(measured_value: float, desired_value: float, delta: float) -> float:
 	var p = 0
@@ -18,6 +21,6 @@ func update(measured_value: float, desired_value: float, delta: float) -> float:
 	var error = desired_value - measured_value
 	p = error
 	i = i + error * delta
-	d = (error - previous_error) / delta
-	previous_error = error
+	d = (error - _previous_error) / delta
+	_previous_error = error
 	return kp * p + ki * i + kd * d

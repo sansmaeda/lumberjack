@@ -1,15 +1,15 @@
 class_name Branch
 extends RigidBody3D
 
-const CUT_WIDTH: float = 0.05
-const CUT_EPSILON: float = 0.1
 
+const CUT_WIDTH: float = 0.05
+const CUT_EPSILON: float = 0.05
 var thickness: float = 0.2
 var length: float = 1
 var toughness: float = 10 #Damage per meter of thickness
 var inner_material: Material
 var outer_material: Material
-var cuts: Array[cut] = []
+var _cuts: Array[cut] = []
 
 
 func _ready():
@@ -24,9 +24,9 @@ func _ready():
 
 func damage(pos: float, damage: float):
 	var target: cut
-	#Find nearby existing cuts
+	#Find nearby existing _cuts
 	var handled: bool = false
-	for c in cuts:
+	for c in _cuts:
 		if abs(c.position - pos) < CUT_EPSILON:
 			target = c
 			handled = true
@@ -35,7 +35,7 @@ func damage(pos: float, damage: float):
 		target = cut.new(pos)
 		target.cut_mark = MeshInstance3D.new()
 		add_child(target.cut_mark)
-		cuts.append(target)
+		_cuts.append(target)
 	target.progress += damage
 	
 	#Mesh generation
