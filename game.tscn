@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://btu5iym5mfq7a" path="res://sun.gd" id="6_vef74"]
 [ext_resource type="CylinderMesh" uid="uid://cm7kmoqmymog2" path="res://player.tres" id="8_lc2xo"]
 [ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://tree_layer.gd" id="11_iotsf"]
-[ext_resource type="Material" uid="uid://50ophr46ot12" path="res://materials/forest_ground.tres" id="12_lc2xo"]
+[ext_resource type="Material" uid="uid://btoe2ybgatyq" path="res://materials/sakura_bark.tres" id="13_lc2xo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jktm"]
 size = Vector3(100, 1, 100)
@@ -67,8 +67,9 @@ max_angle = 0.5
 branch_count = Vector2i(1, 1)
 thickness_range = Vector2(0.4, 0.6)
 length_range = Vector2(3, 4)
-bark_material = ExtResource("12_lc2xo")
 inner_material = ExtResource("2_7jktm")
+outer_material = ExtResource("13_lc2xo")
+density = 30.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_lc2xo"]
@@ -81,6 +82,30 @@ inner_material = ExtResource("2_7jktm")
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_215e1"]
+script = ExtResource("11_iotsf")
+max_angle = 1.0
+length_range = Vector2(1, 2)
+metadata/_custom_type_script = "uid://g2ck5tf874jv"
+
+[sub_resource type="Resource" id="Resource_7sc4i"]
+script = ExtResource("11_iotsf")
+max_angle = 0.2
+branch_count = Vector2i(1, 1)
+thickness_range = Vector2(2, 3)
+length_range = Vector2(10, 15)
+inner_material = ExtResource("2_7jktm")
+metadata/_custom_type_script = "uid://g2ck5tf874jv"
+
+[sub_resource type="Resource" id="Resource_80cx4"]
+script = ExtResource("11_iotsf")
+max_angle = 1.0
+branch_count = Vector2i(2, 3)
+thickness_range = Vector2(0.3, 0.4)
+length_range = Vector2(2, 3)
+inner_material = ExtResource("2_7jktm")
+metadata/_custom_type_script = "uid://g2ck5tf874jv"
+
+[sub_resource type="Resource" id="Resource_e8heu"]
 script = ExtResource("11_iotsf")
 max_angle = 1.0
 length_range = Vector2(1, 2)
@@ -158,3 +183,7 @@ layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResou
 [node name="Tree4" parent="." unique_id=2015058036 instance=ExtResource("5_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0403204, 0.5, -4.48404)
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
+
+[node name="Tree5" parent="." unique_id=1430450723 instance=ExtResource("5_hve3p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.643475, 0.5, 25.488485)
+layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_7sc4i"), SubResource("Resource_80cx4"), SubResource("Resource_e8heu")])

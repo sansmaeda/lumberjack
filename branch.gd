@@ -4,15 +4,19 @@ extends RigidBody3D
 
 const CUT_WIDTH: float = 0.05
 const CUT_EPSILON: float = 0.05
-var thickness: float = 0.2
-var length: float = 1
-var toughness: float = 10 #Damage per meter of thickness
-var inner_material: Material
-var outer_material: Material
+@export var thickness: float
+@export var length: float
+@export var toughness: float #Damage per meter of thickness
+@export var inner_material: Material
+@export var outer_material: Material
 var _cuts: Array[cut] = []
 
 
 func _ready():
+	_generate()
+
+
+func _generate():
 	var mesh = BoxMesh.new()
 	var hitbox = BoxShape3D.new()
 	mesh.size = Vector3(thickness,length,thickness)
@@ -24,7 +28,7 @@ func _ready():
 
 func damage(pos: float, damage: float):
 	var target: cut
-	#Find nearby existing _cuts
+	#Find nearby existing cuts
 	var handled: bool = false
 	for c in _cuts:
 		if abs(c.position - pos) < CUT_EPSILON:
@@ -38,21 +42,49 @@ func damage(pos: float, damage: float):
 		_cuts.append(target)
 	target.progress += damage
 	
-	#Mesh generation
-	var mesh = BoxMesh.new()
-	var width_z: float = lerpf(0, thickness+CUT_WIDTH, target.progress / (thickness * toughness))
-	mesh.size = Vector3(thickness+CUT_WIDTH,CUT_WIDTH,width_z)
-	var mat = StandardMaterial3D.new()
-	mat.albedo_color = Color.BLACK
-	mesh.material = mat
-	target.cut_mark.mesh = mesh
-	if handled == false:
-		target.cut_mark.position = Vector3(
-			0,
-			lerpf(-length/2, length/2, pos),
-			-thickness/2-CUT_WIDTH/2+width_z/2
-		)
-	target.cut_mark.position.z = -thickness/2-CUT_WIDTH/2+width_z/2
+	if target.progress >= thickness * toughness:
+		for c in _cuts:
+			c.cut_mark.free()
+		_cuts = []
+		if pos * length < 0.5:
+			print("Bottom cut")
+			pass
+		elif pos * length > length - 0.5:
+			print("Top cut")
+			pass
+		else:
+			var new_branch: Branch = duplicate()
+			for i in get_children():
+				if i is Branch:
+					i.free()
+			print(new_branch.thickness)
+			new_branch.length = lerpf(0, length, pos)
+			length -= new_branch.length
+			get_tree().current_scene.add_child(new_branch)
+			position -= basis.y * lerpf(0, length, pos)
+			new_branch.global_position = global_position + basis.y * length/2
+			new_branch.mass = lerpf(0, mass, pos)
+			print(new_branch.mass)
+			mass -= new_branch.mass
+			new_branch.freeze = false
+			_generate()
+	else:
+		# Cut mesh generation
+		var mesh = BoxMesh.new()
+		var width_z: float = lerpf(0, thickness+CUT_WIDTH, target.progress / (thickness * toughness))
+		mesh.size = Vector3(thickness+CUT_WIDTH,CUT_WIDTH,width_z)
+		var mat = StandardMaterial3D.new()
+		mat.albedo_color = Color.BLACK
+		mesh.material = mat
+		target.cut_mark.mesh = mesh
+		if handled == false:
+			target.cut_mark.position = Vector3(
+				0,
+				lerpf(-length/2, length/2, pos),
+				-thickness/2-CUT_WIDTH/2+width_z/2,
+			)
+		target.cut_mark.position.z = -thickness/2-CUT_WIDTH/2+width_z/2
+		# TODO Cut mark rotation
 
 
 class cut:

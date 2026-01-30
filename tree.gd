@@ -53,6 +53,7 @@ func grow():
 			branch.thickness = thickness
 			branch.inner_material = layer.inner_material
 			branch.outer_material = layer.outer_material
+			branch.toughness = layer.toughness
 			p.add_child(branch)
 			branch.rotation = Vector3.UP + Vector3(
 				randf_range(-layer.max_angle, layer.max_angle),
