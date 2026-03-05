@@ -1,17 +1,15 @@
 [gd_scene format=3 uid="uid://0smkk3iygctt"]
 
 [ext_resource type="Script" uid="uid://ckuhq7jrl3q7n" path="res://tree.gd" id="1_brfkd"]
-[ext_resource type="Material" uid="uid://50ophr46ot12" path="res://materials/forest_ground.tres" id="2_d2g23"]
 [ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://tree_layer.gd" id="2_nnvrw"]
 [ext_resource type="Material" uid="uid://d0jek0q2dq2q7" path="res://materials/plywood.tres" id="3_44ud8"]
 
 [sub_resource type="Resource" id="Resource_gvmkm"]
 script = ExtResource("2_nnvrw")
 max_angle = 1.0
-bark_material = ExtResource("2_d2g23")
 inner_material = ExtResource("3_44ud8")
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
-[node name="Tree" type="Node3D" unique_id=1004268502]
+[node name="Tree" type="RigidBody3D" unique_id=42248645]
 script = ExtResource("1_brfkd")
 layers = Array[ExtResource("2_nnvrw")]([SubResource("Resource_gvmkm")])

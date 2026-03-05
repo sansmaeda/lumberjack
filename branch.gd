@@ -1,29 +1,19 @@
 class_name Branch
-extends RigidBody3D
+extends Node3D
+## Class for branches held under a [BranchGroup].
 
 
 const CUT_WIDTH: float = 0.05
 const CUT_EPSILON: float = 0.05
-@export var thickness: float
-@export var length: float
-@export var toughness: float #Damage per meter of thickness
+@export var thickness: float = 0
+@export var length: float = 0
+## Damage per meter of thickness
+@export var toughness: float = 0
 @export var inner_material: Material
 @export var outer_material: Material
+var mass: float = 0
+var model: BranchModel
 var _cuts: Array[cut] = []
-
-
-func _ready():
-	_generate()
-
-
-func _generate():
-	var mesh = BoxMesh.new()
-	var hitbox = BoxShape3D.new()
-	mesh.size = Vector3(thickness,length,thickness)
-	$Mesh.mesh = mesh
-	$Mesh.mesh.surface_set_material(0,inner_material)
-	hitbox.size = Vector3(thickness,length,thickness)
-	$Hitbox.shape = hitbox
 
 
 func damage(pos: float, damage: float):
@@ -67,7 +57,7 @@ func damage(pos: float, damage: float):
 			print(new_branch.mass)
 			mass -= new_branch.mass
 			new_branch.freeze = false
-			_generate()
+			#_generate()
 	else:
 		# Cut mesh generation
 		var mesh = BoxMesh.new()

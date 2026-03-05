@@ -69,7 +69,7 @@ thickness_range = Vector2(0.4, 0.6)
 length_range = Vector2(3, 4)
 inner_material = ExtResource("2_7jktm")
 outer_material = ExtResource("13_lc2xo")
-density = 30.0
+density = 1.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_lc2xo"]
@@ -79,12 +79,14 @@ branch_count = Vector2i(2, 3)
 thickness_range = Vector2(0.3, 0.4)
 length_range = Vector2(2, 3)
 inner_material = ExtResource("2_7jktm")
+density = 1.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_215e1"]
 script = ExtResource("11_iotsf")
 max_angle = 1.0
 length_range = Vector2(1, 2)
+density = 1.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_7sc4i"]
@@ -141,6 +143,7 @@ transform = Transform3D(-4.371139e-08, -0.49999994, 0.86602527, 0, 0.86602527, 0
 shadow_enabled = true
 script = ExtResource("6_vef74")
 cycle_time = 300.0
+metadata/_edit_group_ = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1666712909]
 environment = SubResource("Environment_e2o6t")
@@ -169,21 +172,26 @@ text = "60"
 script = ExtResource("4_fc0e3")
 
 [node name="Tree" parent="." unique_id=1577974394 instance=ExtResource("5_hve3p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8149419, 0.5, -3.270432)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 0.5, -3.27)
+freeze = true
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
 [node name="Tree2" parent="." unique_id=1004268502 instance=ExtResource("5_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7563334, 0.50000024, -6.4427013)
+freeze = true
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
 [node name="Tree3" parent="." unique_id=2010878669 instance=ExtResource("5_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3316927, 0.5, -6.311974)
+freeze = true
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
 [node name="Tree4" parent="." unique_id=2015058036 instance=ExtResource("5_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0403204, 0.5, -4.48404)
+freeze = true
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
 [node name="Tree5" parent="." unique_id=1430450723 instance=ExtResource("5_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.643475, 0.5, 25.488485)
+freeze = true
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_7sc4i"), SubResource("Resource_80cx4"), SubResource("Resource_e8heu")])

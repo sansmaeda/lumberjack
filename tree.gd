@@ -1,26 +1,19 @@
-extends Node3D
+extends BranchGroup
 ## A tree. 
 ##
 ## Randomly generates branches based on parameters.
 
 
 enum {GROWING, DONE}
-@export var variance_angle: Vector3 = Vector3(0.5,0.5,0.5)
 @export var layers: Array[TreeLayer]
 @export var timer_range: Vector2 = Vector2(1,5)
 var status: int = GROWING
 var _growth: int = 0
-var _branch_scene: PackedScene = load("res://branch.tscn")
 
 
 func _ready():
 	# TODO Grow over time
 	full_grow()
-
-
-func _process(_delta):
-	# TODO Delete self when base branch is cut
-	pass
 
 
 func full_grow():
@@ -46,7 +39,7 @@ func grow():
 		points = temp_points
 	for p in points:
 		for i in randf_range(layer.branch_count.x, layer.branch_count.y):
-			var branch: Branch = _branch_scene.instantiate()
+			var branch: Branch = Branch.new()
 			var length = randf_range(layer.length_range.x, layer.length_range.y)
 			var thickness = randf_range(layer.thickness_range.x, layer.thickness_range.y)
 			branch.length = length
@@ -63,7 +56,8 @@ func grow():
 			if p is Branch:
 				branch.global_position += branch.global_basis.y * length/2 + p.global_basis.y * p.length/2
 			else:
-				branch.position += branch.basis.y * length/2
+				branch.position = branch.basis.y * length/2
+				print("Length:", length/2, ", Distance: ", branch.position.length())
 			branch.mass = layer.density * length * thickness * thickness
-			branch.freeze = true
+	generate()
 	_growth += 1

@@ -102,7 +102,7 @@ func _unhandled_input(event):
 		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
 		var result = space_state.intersect_ray(query)
 		if result and result["collider"] is Branch:
-			var branch_bottom = result["collider"].global_position - result["collider"].global_basis.y * result["collider"].length/2
+			var branch_bottom = result["collider"].global_position - result.collider.global_basis.y * result["collider"].length/2
 			var branch_top = result["collider"].global_position + result["collider"].global_basis.y * result["collider"].length/2
 			var point = result["position"] - branch_bottom
 			var branch_vector = branch_top - branch_bottom
