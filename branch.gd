@@ -37,29 +37,35 @@ func damage(pos: float, damage: float):
 		for c in _cuts:
 			c.cut_mark.free()
 		_cuts = []
-		# Bottom cut
-		if pos * length < EDGE_EPSILON:
-			print("Bottom cut")
-			var new_branch_group := BranchGroup.new()
-			var old_branch_group : BranchGroup
-			var temp = self
-			while(true):
+		
+		var old_branch_group: BranchGroup
+		var temp = self
+		while(true):
 				temp = temp.get_parent()
 				if temp is BranchGroup:
 					old_branch_group = temp
 					break
+		
+		# Bottom cut
+		if pos * length < EDGE_EPSILON:
+			print("Bottom cut")
+			var new_branch_group := BranchGroup.new()
 			old_branch_group.get_parent().add_child(new_branch_group)
 			reparent(new_branch_group)
 			new_branch_group.generate()
 			old_branch_group.generate()
+		
 		# Top cut
 		elif pos * length > length - EDGE_EPSILON:
-			print("Top cut")
-			pass
+			for child_branch in get_children():
+				var new_branch_group := BranchGroup.new()
+				old_branch_group.get_parent().add_child(new_branch_group)
+				child_branch.reparent(new_branch_group)
+				new_branch_group.generate()
+				old_branch_group.generate()
 		# Middle cut
 		else:
-			var new_branch_group := BranchGroup.new()
-			 
+			pass
 			#var new_branch: Branch = duplicate()
 			#for i in get_children():
 				#if i is Branch:
