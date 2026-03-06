@@ -57,7 +57,7 @@ func grow():
 				branch.global_position += branch.global_basis.y * length/2 + p.global_basis.y * p.length/2
 			else:
 				branch.position = branch.basis.y * length/2
-				print("Length:", length/2, ", Distance: ", branch.position.length())
+				print(name, " Length:", length/2, ", Distance: ", branch.position.length())
 			branch.mass = layer.density * length * thickness * thickness
 	generate()
 	_growth += 1

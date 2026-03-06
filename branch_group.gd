@@ -1,18 +1,17 @@
 extends RigidBody3D
 class_name BranchGroup
 
-# TODO Delete self when base branch is cut
-
 
 func _ready():
 	generate()
 
 
 func generate():
-	print(name, ": Generated")
 	var branches: Array[Branch] = []
 	for b in find_children("*", "Branch", true, false):
 		branches.append(b)
+	if branches.is_empty():
+		queue_free()
 	# Free all current branch models
 	for m in find_children("*", "BranchModel", true, false):
 		m.queue_free()
@@ -39,4 +38,3 @@ func generate():
 	mass = sum_mass
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = sum_vector / sum_mass
-	print(name, " COM: ", center_of_mass)

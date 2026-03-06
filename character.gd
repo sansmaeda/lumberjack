@@ -1,6 +1,7 @@
 extends CharacterBody3D
 ## The player character.
 
+const _CONTROLLER_SENS: float = 10
 ## Move speed.
 @export var speed: float = 3
 ## Height at the apex of the jump.
@@ -96,6 +97,23 @@ func _physics_process(delta):
 func _unhandled_input(event):
 	if event.is_action_pressed("jump") && is_on_floor():
 		velocity.y = sqrt(2 * get_gravity().length() * jump_height)
+	elif event.is_action_pressed("interact"):
+		var forward = -$Camera3D.global_basis.z.normalized()
+		var space_state = get_world_3d().direct_space_state
+		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
+		var result = space_state.intersect_ray(query)
+		if result and result["collider"] is RigidBody3D:
+			_grabbing_object = result["collider"]
+			_grabbing_point = Node3D.new()
+			_grabbing_object.add_child(_grabbing_point)
+			_grabbing_point.global_position = result["position"]
+			_grabbing_point.global_rotation = $Camera3D.global_rotation
+			$Camera3D/GrabCursor.global_position = result["position"]
+			_grabbing_object.can_sleep = false
+			_grabbing = true
+	elif event.is_action_released("interact"):
+		if _grabbing:
+			_grabbing = false
 	elif event.is_action_pressed("temp_cut"):
 		var forward = -$Camera3D.global_basis.z.normalized()
 		var space_state = get_world_3d().direct_space_state
@@ -116,23 +134,18 @@ func _unhandled_input(event):
 			$Camera3D.rotation.x -= event.relative.y / 1000
 			rotation.y -= event.relative.x / 1000
 			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
-	elif event.is_action_pressed("interact"):
-		var forward = -$Camera3D.global_basis.z.normalized()
-		var space_state = get_world_3d().direct_space_state
-		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
-		var result = space_state.intersect_ray(query)
-		if result and result["collider"] is RigidBody3D:
-			_grabbing_object = result["collider"]
-			_grabbing_point = Node3D.new()
-			_grabbing_object.add_child(_grabbing_point)
-			_grabbing_point.global_position = result["position"]
-			_grabbing_point.global_rotation = $Camera3D.global_rotation
-			$Camera3D/GrabCursor.global_position = result["position"]
-			_grabbing_object.can_sleep = false
-			_grabbing = true
-	elif event.is_action_released("interact"):
-		if _grabbing:
-			_grabbing = false
+	elif event is InputEventJoypadMotion:
+		var motion = Vector2(
+			Input.get_axis("look_left","look_right"),
+			Input.get_axis("look_up","look_down"),
+		) * _CONTROLLER_SENS
+		if Input.is_action_pressed("rotate") and _grabbing:
+			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.x, -motion.y / 1000)
+			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.y, -motion.x / 1000)
+		else:
+			$Camera3D.rotation.x -= motion.y / 1000
+			rotation.y -= motion.x / 1000
+			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
 	elif event.is_action("away"):
 		$Camera3D/GrabCursor.position.z -= 0.1
 		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)

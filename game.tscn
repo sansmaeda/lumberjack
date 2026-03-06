@@ -86,6 +86,8 @@ metadata/_custom_type_script = "uid://g2ck5tf874jv"
 script = ExtResource("11_iotsf")
 max_angle = 1.0
 length_range = Vector2(1, 2)
+inner_material = ExtResource("2_7jktm")
+outer_material = ExtResource("2_7jktm")
 density = 1.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
@@ -173,7 +175,6 @@ script = ExtResource("4_fc0e3")
 
 [node name="Tree" parent="." unique_id=1577974394 instance=ExtResource("5_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 0.5, -3.27)
-freeze = true
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
 [node name="Tree2" parent="." unique_id=1004268502 instance=ExtResource("5_hve3p")]
