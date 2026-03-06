@@ -18,7 +18,7 @@ var _cuts: Array[cut] = []
 
 func damage(pos: float, damage: float):
 	var target: cut
-	#Find nearby existing cuts
+	#Find nearby existing cuts or create a new one
 	var handled: bool = false
 	for c in _cuts:
 		if abs(c.position - pos) < CUT_EPSILON:

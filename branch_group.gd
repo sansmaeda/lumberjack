@@ -18,8 +18,8 @@ func generate():
 	# Generate new branch models
 	for b in branches:
 		var bm := BranchModel.new(b)
-		bm.global_transform = b.global_transform
 		add_child(bm)
+		bm.global_transform = b.global_transform
 		var bm_m = bm.get_child(0)
 		
 		var mesh = BoxMesh.new()

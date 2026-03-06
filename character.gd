@@ -97,6 +97,7 @@ func _physics_process(delta):
 func _unhandled_input(event):
 	if event.is_action_pressed("jump") && is_on_floor():
 		velocity.y = sqrt(2 * get_gravity().length() * jump_height)
+	
 	elif event.is_action_pressed("interact"):
 		var forward = -$Camera3D.global_basis.z.normalized()
 		var space_state = get_world_3d().direct_space_state
@@ -111,21 +112,33 @@ func _unhandled_input(event):
 			$Camera3D/GrabCursor.global_position = result["position"]
 			_grabbing_object.can_sleep = false
 			_grabbing = true
+	
 	elif event.is_action_released("interact"):
 		if _grabbing:
 			_grabbing = false
-	elif event.is_action_pressed("temp_cut"):
+	
+	elif event.is_action_pressed("cut"):
 		var forward = -$Camera3D.global_basis.z.normalized()
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
 		var result = space_state.intersect_ray(query)
-		if result and result["collider"] is Branch:
-			var branch_bottom = result["collider"].global_position - result.collider.global_basis.y * result["collider"].length/2
-			var branch_top = result["collider"].global_position + result["collider"].global_basis.y * result["collider"].length/2
-			var point = result["position"] - branch_bottom
-			var branch_vector = branch_top - branch_bottom
-			var t = point.dot(branch_vector) / branch_vector.length_squared()
-			result["collider"].damage(t, 0.5)
+		if result and result.collider is BranchGroup:
+			pass
+			var collider: BranchGroup = result.collider
+			var shape_id = result.shape
+			var shape_owner = collider.shape_find_owner(shape_id)
+			var branch_model = collider.shape_owner_get_owner(shape_owner)
+			print(branch_model.name)
+			if branch_model is BranchModel:
+				var branch: Branch = branch_model.b
+				var branch_bottom = branch.global_position - branch.global_basis.y * branch.length/2
+				var branch_top = branch.global_position + branch.global_basis.y * branch.length/2
+				var point = result.position - branch_bottom
+				var branch_vector = branch_top - branch_bottom
+				var t = point.dot(branch_vector) / branch_vector.length_squared()
+				print(t)
+				branch.damage(t, 0.5)
+	
 	elif event is InputEventMouseMotion:
 		if Input.is_action_pressed("rotate") and _grabbing:
 			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.x, -event.relative.y / 1000)
@@ -134,6 +147,7 @@ func _unhandled_input(event):
 			$Camera3D.rotation.x -= event.relative.y / 1000
 			rotation.y -= event.relative.x / 1000
 			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
+	
 	elif event is InputEventJoypadMotion:
 		var motion = Vector2(
 			Input.get_axis("look_left","look_right"),
@@ -146,9 +160,11 @@ func _unhandled_input(event):
 			$Camera3D.rotation.x -= motion.y / 1000
 			rotation.y -= motion.x / 1000
 			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
+	
 	elif event.is_action("away"):
 		$Camera3D/GrabCursor.position.z -= 0.1
 		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)
+	
 	elif event.is_action("near"):
 		$Camera3D/GrabCursor.position.z += 0.1
 		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)
