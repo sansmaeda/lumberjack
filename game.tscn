@@ -69,7 +69,7 @@ thickness_range = Vector2(0.4, 0.6)
 length_range = Vector2(3, 4)
 inner_material = ExtResource("2_7jktm")
 outer_material = ExtResource("13_lc2xo")
-density = 1.0
+density = 5.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_lc2xo"]
@@ -79,7 +79,7 @@ branch_count = Vector2i(2, 3)
 thickness_range = Vector2(0.3, 0.4)
 length_range = Vector2(2, 3)
 inner_material = ExtResource("2_7jktm")
-density = 1.0
+density = 5.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_215e1"]
@@ -88,7 +88,7 @@ max_angle = 1.0
 length_range = Vector2(1, 2)
 inner_material = ExtResource("2_7jktm")
 outer_material = ExtResource("2_7jktm")
-density = 1.0
+density = 5.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_7sc4i"]
@@ -179,7 +179,6 @@ layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResou
 
 [node name="Tree2" parent="." unique_id=1004268502 instance=ExtResource("5_hve3p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7563334, 0.50000024, -6.4427013)
-freeze = true
 layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
 [node name="Tree3" parent="." unique_id=2010878669 instance=ExtResource("5_hve3p")]

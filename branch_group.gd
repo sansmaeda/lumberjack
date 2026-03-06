@@ -3,8 +3,7 @@ class_name BranchGroup
 
 
 func _ready():
-	generate()
-
+	pass
 
 func generate():
 	var branches: Array[Branch] = []
@@ -38,3 +37,5 @@ func generate():
 	mass = sum_mass
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = sum_vector / sum_mass
+	# Fixes inertia
+	PhysicsServer3D.body_reset_mass_properties(get_rid())

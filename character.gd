@@ -1,7 +1,7 @@
 extends CharacterBody3D
 ## The player character.
 
-const _CONTROLLER_SENS: float = 10
+const _CONTROLLER_SENS: float = PI
 ## Move speed.
 @export var speed: float = 3
 ## Height at the apex of the jump.
@@ -14,9 +14,8 @@ const _CONTROLLER_SENS: float = 10
 var grab_range: float = 2.5
 ## Tolerated distance that the player accepts before dropping an object.
 var drop_range: float = 1
-var kp = 100
-var ki = 20
-var kd = 30
+var kp = 2000
+var kd = 300
 var rkp = 100
 var rkd = 10
 var _grabbing: bool = false:
@@ -26,20 +25,11 @@ var _grabbing: bool = false:
 			_grabbing_object = null
 			_grabbing_point.queue_free()
 			_grabbing_point = null
-			_pid_x.free()
-			_pid_y.free()
-			_pid_z.free()
-			_pid_x = PID.new(kp, ki, kd)
-			_pid_y = PID.new(kp, ki, kd)
-			_pid_z = PID.new(kp, ki, kd)
 			$Camera3D/GrabCursor.rotation = Vector3(0,0,0)
 		$Camera3D/GrabCursor.visible = value
 		_grabbing = value
 var _grabbing_object: RigidBody3D
 var _grabbing_point: Node3D
-var _pid_x: PID = PID.new(kp, ki, kd)
-var _pid_y: PID = PID.new(kp, ki, kd)
-var _pid_z: PID = PID.new(kp, ki, kd)
 
 
 func _ready():
@@ -58,6 +48,18 @@ func _process(delta):
 	velocity.z = input.rotated(Vector3.UP, rotation.y).z * speed
 	velocity += get_gravity() * delta
 	move_and_slide()
+	
+	var motion = Vector2(
+		Input.get_axis("look_left","look_right"),
+		Input.get_axis("look_up","look_down"),
+	) * _CONTROLLER_SENS * delta
+	if Input.is_action_pressed("rotate") and _grabbing:
+		$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.x, -motion.y)
+		$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.y, -motion.x)
+	else:
+		$Camera3D.rotation.x -= motion.y
+		rotation.y -= motion.x
+		$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
 
 
 func _physics_process(delta):
@@ -65,11 +67,9 @@ func _physics_process(delta):
 		#Position
 		var measured = _grabbing_point.global_position
 		var desired = $Camera3D/GrabCursor.global_position
-		var force = Vector3(
-			_pid_x.update(measured.x, desired.x, delta),
-			_pid_y.update(measured.y, desired.y, delta),
-			_pid_z.update(measured.z, desired.z, delta),
-		)
+		var force_p = desired - measured
+		var force_d = -_grabbing_object.linear_velocity
+		var force = force_p * kp + force_d * kd
 		if force.length() > max_grab_force:
 			force = force.normalized() * max_grab_force
 		_grabbing_object.apply_central_force(force)
@@ -146,19 +146,6 @@ func _unhandled_input(event):
 		else:
 			$Camera3D.rotation.x -= event.relative.y / 1000
 			rotation.y -= event.relative.x / 1000
-			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
-	
-	elif event is InputEventJoypadMotion:
-		var motion = Vector2(
-			Input.get_axis("look_left","look_right"),
-			Input.get_axis("look_up","look_down"),
-		) * _CONTROLLER_SENS
-		if Input.is_action_pressed("rotate") and _grabbing:
-			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.x, -motion.y / 1000)
-			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.y, -motion.x / 1000)
-		else:
-			$Camera3D.rotation.x -= motion.y / 1000
-			rotation.y -= motion.x / 1000
 			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
 	
 	elif event.is_action("away"):

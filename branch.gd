@@ -5,6 +5,7 @@ extends Node3D
 
 const CUT_WIDTH: float = 0.05
 const CUT_EPSILON: float = 0.05
+const EDGE_EPSILON: float = 0.5
 @export var thickness: float = 0
 @export var length: float = 0
 ## Damage per meter of thickness
@@ -36,28 +37,43 @@ func damage(pos: float, damage: float):
 		for c in _cuts:
 			c.cut_mark.free()
 		_cuts = []
-		if pos * length < 0.5:
+		# Bottom cut
+		if pos * length < EDGE_EPSILON:
 			print("Bottom cut")
-			pass
-		elif pos * length > length - 0.5:
+			var new_branch_group := BranchGroup.new()
+			var old_branch_group : BranchGroup
+			var temp = self
+			while(true):
+				temp = temp.get_parent()
+				if temp is BranchGroup:
+					old_branch_group = temp
+					break
+			old_branch_group.get_parent().add_child(new_branch_group)
+			reparent(new_branch_group)
+			new_branch_group.generate()
+			old_branch_group.generate()
+		# Top cut
+		elif pos * length > length - EDGE_EPSILON:
 			print("Top cut")
 			pass
+		# Middle cut
 		else:
-			var new_branch: Branch = duplicate()
-			for i in get_children():
-				if i is Branch:
-					i.free()
-			print(new_branch.thickness)
-			new_branch.length = lerpf(0, length, pos)
-			length -= new_branch.length
-			get_tree().current_scene.add_child(new_branch)
-			position -= basis.y * lerpf(0, length, pos)
-			new_branch.global_position = global_position + basis.y * length/2
-			new_branch.mass = lerpf(0, mass, pos)
-			print(new_branch.mass)
-			mass -= new_branch.mass
-			new_branch.freeze = false
-			#_generate()
+			var new_branch_group := BranchGroup.new()
+			 
+			#var new_branch: Branch = duplicate()
+			#for i in get_children():
+				#if i is Branch:
+					#i.free()
+			#print(new_branch.thickness)
+			#new_branch.length = lerpf(0, length, pos)
+			#length -= new_branch.length
+			#get_tree().current_scene.add_child(new_branch)
+			#position -= basis.y * lerpf(0, length, pos)
+			#new_branch.global_position = global_position + basis.y * length/2
+			#new_branch.mass = lerpf(0, mass, pos)
+			#print(new_branch.mass)
+			#mass -= new_branch.mass
+			#new_branch.freeze = false
 	else:
 		# Cut mesh generation
 		var mesh = BoxMesh.new()
