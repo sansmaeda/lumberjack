@@ -44,9 +44,9 @@ func grow():
 			var thickness = randf_range(layer.thickness_range.x, layer.thickness_range.y)
 			branch.length = length
 			branch.thickness = thickness
-			branch.inner_material = layer.inner_material
-			branch.outer_material = layer.outer_material
-			branch.toughness = layer.toughness
+			branch.inner_material = layer.wood_type.inner_material
+			branch.outer_material = layer.wood_type.outer_material
+			branch.toughness = layer.wood_type.toughness
 			p.add_child(branch)
 			branch.rotation = Vector3.UP + Vector3(
 				randf_range(-layer.max_angle, layer.max_angle),
@@ -57,6 +57,6 @@ func grow():
 				branch.global_position += branch.global_basis.y * length/2 + p.global_basis.y * p.length/2
 			else:
 				branch.position = branch.basis.y * length/2
-			branch.mass = layer.density * length * thickness * thickness
+			branch.mass = layer.wood_type.density * length * thickness * thickness
 	generate()
 	_growth += 1

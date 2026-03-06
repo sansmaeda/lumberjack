@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://btu5iym5mfq7a" path="res://sun.gd" id="6_vef74"]
 [ext_resource type="CylinderMesh" uid="uid://cm7kmoqmymog2" path="res://player.tres" id="8_lc2xo"]
 [ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://tree_layer.gd" id="11_iotsf"]
-[ext_resource type="Material" uid="uid://btoe2ybgatyq" path="res://materials/sakura_bark.tres" id="13_lc2xo"]
+[ext_resource type="Resource" uid="uid://dsfp7dlgo5j8g" path="res://tree_data/test_wood.tres" id="13_lc2xo"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jktm"]
 size = Vector3(100, 1, 100)
@@ -63,54 +63,50 @@ height = 0.02
 
 [sub_resource type="Resource" id="Resource_iotsf"]
 script = ExtResource("11_iotsf")
+wood_type = ExtResource("13_lc2xo")
 max_angle = 0.5
 branch_count = Vector2i(1, 1)
 thickness_range = Vector2(0.4, 0.6)
 length_range = Vector2(3, 4)
-inner_material = ExtResource("2_7jktm")
-outer_material = ExtResource("13_lc2xo")
-density = 5.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_lc2xo"]
 script = ExtResource("11_iotsf")
+wood_type = ExtResource("13_lc2xo")
 max_angle = 1.0
 branch_count = Vector2i(2, 3)
 thickness_range = Vector2(0.3, 0.4)
 length_range = Vector2(2, 3)
-inner_material = ExtResource("2_7jktm")
-density = 5.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_215e1"]
 script = ExtResource("11_iotsf")
+wood_type = ExtResource("13_lc2xo")
 max_angle = 1.0
 length_range = Vector2(1, 2)
-inner_material = ExtResource("2_7jktm")
-outer_material = ExtResource("2_7jktm")
-density = 5.0
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_7sc4i"]
 script = ExtResource("11_iotsf")
+wood_type = ExtResource("13_lc2xo")
 max_angle = 0.2
 branch_count = Vector2i(1, 1)
 thickness_range = Vector2(2, 3)
 length_range = Vector2(10, 15)
-inner_material = ExtResource("2_7jktm")
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_80cx4"]
 script = ExtResource("11_iotsf")
+wood_type = ExtResource("13_lc2xo")
 max_angle = 1.0
 branch_count = Vector2i(2, 3)
 thickness_range = Vector2(0.3, 0.4)
 length_range = Vector2(2, 3)
-inner_material = ExtResource("2_7jktm")
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_e8heu"]
 script = ExtResource("11_iotsf")
+wood_type = ExtResource("13_lc2xo")
 max_angle = 1.0
 length_range = Vector2(1, 2)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"

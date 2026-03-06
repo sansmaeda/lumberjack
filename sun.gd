@@ -5,4 +5,5 @@ extends DirectionalLight3D
 
 
 func _process(delta):
-	rotation.x += delta*PI*2/cycle_time
+	pass
+	#rotation.x += delta*PI*2/cycle_time

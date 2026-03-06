@@ -13,11 +13,11 @@ const _CONTROLLER_SENS: float = PI
 ## Range that the player can initiate a grab from.
 var grab_range: float = 2.5
 ## Tolerated distance that the player accepts before dropping an object.
-var drop_range: float = 1
+var drop_range: float = 1.5
 var kp = 2000
 var kd = 300
 var rkp = 100
-var rkd = 10
+var rkd = 20
 var _grabbing: bool = false:
 	set(value):
 		if value == false:
@@ -62,7 +62,7 @@ func _process(delta):
 		$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
 
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if(_grabbing):
 		#Position
 		var measured = _grabbing_point.global_position
