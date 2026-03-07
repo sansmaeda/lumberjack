@@ -11,6 +11,7 @@ func generate():
 		branches.append(b)
 	if branches.is_empty():
 		queue_free()
+		return
 	# Free all current branch models
 	for m in find_children("*", "BranchModel", true, false):
 		m.queue_free()

@@ -7,15 +7,15 @@ const _CONTROLLER_SENS: float = PI
 ## Height at the apex of the jump.
 @export var jump_height: float = 1.2
 ## Maximum force that the player can apply when grabbing.
-@export var max_grab_force: float = 400
+@export var max_grab_force: float = 200
 ## Maximum torque that the player can apply when grabbing.
 @export var max_grab_torque: float = 75
 ## Range that the player can initiate a grab from.
 var grab_range: float = 2.5
 ## Tolerated distance that the player accepts before dropping an object.
 var drop_range: float = 1.5
-var kp = 2000
-var kd = 300
+var kp = 400
+var kd = 60
 var rkp = 100
 var rkd = 20
 var _grabbing: bool = false:
@@ -67,9 +67,11 @@ func _physics_process(_delta):
 		#Position
 		var measured = _grabbing_point.global_position
 		var desired = $Camera3D/GrabCursor.global_position
-		var force_p = desired - measured
-		var force_d = -_grabbing_object.linear_velocity
-		var force = force_p * kp + force_d * kd
+		var accel_p = desired - measured
+		var accel_d = -_grabbing_object.linear_velocity
+		var accel = accel_p * kp + accel_d * kd
+		# F=ma
+		var force = accel * _grabbing_object.mass
 		if force.length() > max_grab_force:
 			force = force.normalized() * max_grab_force
 		_grabbing_object.apply_central_force(force)
@@ -83,9 +85,11 @@ func _physics_process(_delta):
 		var axis: Vector3 = error.get_axis()
 		var angle: float = error.get_angle()
 		var angular_error: Vector3 = axis * angle
-		var torque = Vector3.ZERO
-		torque += angular_error * rkp
-		torque -= _grabbing_object.angular_velocity * rkd
+		var rot_p = angular_error
+		var rot_d = -_grabbing_object.angular_velocity
+		var rot = rot_p * rkp + rot_d * rkd
+		var inertia = _grabbing_object.get_inverse_inertia_tensor().inverse()
+		var torque: Vector3 = rot * inertia
 		if torque.length() > max_grab_torque:
 			torque = torque.normalized() * max_grab_torque
 		_grabbing_object.apply_torque(torque)
@@ -128,7 +132,6 @@ func _unhandled_input(event):
 			var shape_id = result.shape
 			var shape_owner = collider.shape_find_owner(shape_id)
 			var branch_model = collider.shape_owner_get_owner(shape_owner)
-			print(branch_model.name)
 			if branch_model is BranchModel:
 				var branch: Branch = branch_model.b
 				var branch_bottom = branch.global_position - branch.global_basis.y * branch.length/2
@@ -136,7 +139,6 @@ func _unhandled_input(event):
 				var point = result.position - branch_bottom
 				var branch_vector = branch_top - branch_bottom
 				var t = point.dot(branch_vector) / branch_vector.length_squared()
-				print(t)
 				branch.damage(t, 0.5)
 	
 	elif event is InputEventMouseMotion:

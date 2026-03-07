@@ -1,37 +1,37 @@
 [gd_scene format=3 uid="uid://dnma22vcfkr55"]
 
-[ext_resource type="Texture2D" uid="uid://b308aykwgk10c" path="res://textures/forest_ground/forrest_ground_01_diff_1k.jpg" id="1_vef74"]
-[ext_resource type="Material" uid="uid://d0jek0q2dq2q7" path="res://materials/plywood.tres" id="2_7jktm"]
-[ext_resource type="Script" uid="uid://bxk55t37vxk7x" path="res://character.gd" id="2_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://ddx7g70w4te17" path="res://textures/forest_ground/forrest_ground_01_arm_1k.png" id="2_hve3p"]
-[ext_resource type="Texture2D" uid="uid://bgvj0mm7siwou" path="res://textures/forest_ground/forrest_ground_01_disp_1k.png" id="3_mfdv2"]
-[ext_resource type="Script" uid="uid://blciq0q3jgpf5" path="res://fps.gd" id="4_fc0e3"]
-[ext_resource type="Texture2D" uid="uid://dskmgfesg5mp2" path="res://textures/forest_ground/forrest_ground_01_nor_gl_1k.png" id="4_iotsf"]
-[ext_resource type="PackedScene" uid="uid://0smkk3iygctt" path="res://tree.tscn" id="5_hve3p"]
-[ext_resource type="Material" uid="uid://24ct8fhu6f7d" path="res://materials/bark_brown_02.tres" id="5_lc2xo"]
-[ext_resource type="Script" uid="uid://btu5iym5mfq7a" path="res://sun.gd" id="6_vef74"]
-[ext_resource type="CylinderMesh" uid="uid://cm7kmoqmymog2" path="res://player.tres" id="8_lc2xo"]
-[ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://tree_layer.gd" id="11_iotsf"]
-[ext_resource type="Resource" uid="uid://dsfp7dlgo5j8g" path="res://tree_data/test_wood.tres" id="13_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://b308aykwgk10c" path="res://textures/forest_ground/forrest_ground_01_diff_1k.jpg" id="1_4b7mq"]
+[ext_resource type="Texture2D" uid="uid://ddx7g70w4te17" path="res://textures/forest_ground/forrest_ground_01_arm_1k.png" id="2_7fije"]
+[ext_resource type="Texture2D" uid="uid://bgvj0mm7siwou" path="res://textures/forest_ground/forrest_ground_01_disp_1k.png" id="3_wx16g"]
+[ext_resource type="Texture2D" uid="uid://dskmgfesg5mp2" path="res://textures/forest_ground/forrest_ground_01_nor_gl_1k.png" id="4_chs7e"]
+[ext_resource type="Material" uid="uid://24ct8fhu6f7d" path="res://materials/bark_brown_02.tres" id="5_o15js"]
+[ext_resource type="Material" uid="uid://d0jek0q2dq2q7" path="res://materials/plywood.tres" id="6_dk0e6"]
+[ext_resource type="Script" uid="uid://btu5iym5mfq7a" path="res://sun.gd" id="7_8udyp"]
+[ext_resource type="Script" uid="uid://bxk55t37vxk7x" path="res://character.gd" id="8_ok12a"]
+[ext_resource type="CylinderMesh" uid="uid://cm7kmoqmymog2" path="res://player.tres" id="9_qto6q"]
+[ext_resource type="Script" uid="uid://blciq0q3jgpf5" path="res://fps.gd" id="10_qrnq7"]
+[ext_resource type="PackedScene" uid="uid://0smkk3iygctt" path="res://tree.tscn" id="11_hlprp"]
+[ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://tree_layer.gd" id="12_fkl13"]
+[ext_resource type="Resource" uid="uid://dsfp7dlgo5j8g" path="res://tree_data/test_wood.tres" id="13_ln0xw"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jktm"]
 size = Vector3(100, 1, 100)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5wjh"]
-albedo_texture = ExtResource("1_vef74")
-metallic_texture = ExtResource("2_hve3p")
+albedo_texture = ExtResource("1_4b7mq")
+metallic_texture = ExtResource("2_7fije")
 metallic_texture_channel = 2
-roughness_texture = ExtResource("2_hve3p")
+roughness_texture = ExtResource("2_7fije")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("4_iotsf")
+normal_texture = ExtResource("4_chs7e")
 rim = 0.55
 rim_tint = 1.0
 ao_enabled = true
-ao_texture = ExtResource("2_hve3p")
+ao_texture = ExtResource("2_7fije")
 heightmap_enabled = true
 heightmap_scale = 1.0
-heightmap_texture = ExtResource("3_mfdv2")
+heightmap_texture = ExtResource("3_wx16g")
 uv1_scale = Vector3(100, 100, 100)
 texture_filter = 2
 
@@ -43,7 +43,7 @@ size = Vector3(100, 1, 100)
 size = Vector3(0.5, 4, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_e2o6t"]
-material = ExtResource("2_7jktm")
+material = ExtResource("6_dk0e6")
 size = Vector3(0.5, 4, 0.5)
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc2xo"]
@@ -62,8 +62,8 @@ radius = 0.01
 height = 0.02
 
 [sub_resource type="Resource" id="Resource_iotsf"]
-script = ExtResource("11_iotsf")
-wood_type = ExtResource("13_lc2xo")
+script = ExtResource("12_fkl13")
+wood_type = ExtResource("13_ln0xw")
 max_angle = 0.5
 branch_count = Vector2i(1, 1)
 thickness_range = Vector2(0.4, 0.6)
@@ -71,8 +71,8 @@ length_range = Vector2(3, 4)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_lc2xo"]
-script = ExtResource("11_iotsf")
-wood_type = ExtResource("13_lc2xo")
+script = ExtResource("12_fkl13")
+wood_type = ExtResource("13_ln0xw")
 max_angle = 1.0
 branch_count = Vector2i(2, 3)
 thickness_range = Vector2(0.3, 0.4)
@@ -80,15 +80,15 @@ length_range = Vector2(2, 3)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_215e1"]
-script = ExtResource("11_iotsf")
-wood_type = ExtResource("13_lc2xo")
+script = ExtResource("12_fkl13")
+wood_type = ExtResource("13_ln0xw")
 max_angle = 1.0
 length_range = Vector2(1, 2)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_7sc4i"]
-script = ExtResource("11_iotsf")
-wood_type = ExtResource("13_lc2xo")
+script = ExtResource("12_fkl13")
+wood_type = ExtResource("13_ln0xw")
 max_angle = 0.2
 branch_count = Vector2i(1, 1)
 thickness_range = Vector2(2, 3)
@@ -96,8 +96,8 @@ length_range = Vector2(10, 15)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_80cx4"]
-script = ExtResource("11_iotsf")
-wood_type = ExtResource("13_lc2xo")
+script = ExtResource("12_fkl13")
+wood_type = ExtResource("13_ln0xw")
 max_angle = 1.0
 branch_count = Vector2i(2, 3)
 thickness_range = Vector2(0.3, 0.4)
@@ -105,13 +105,13 @@ length_range = Vector2(2, 3)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [sub_resource type="Resource" id="Resource_e8heu"]
-script = ExtResource("11_iotsf")
-wood_type = ExtResource("13_lc2xo")
+script = ExtResource("12_fkl13")
+wood_type = ExtResource("13_ln0xw")
 max_angle = 1.0
 length_range = Vector2(1, 2)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
-[node name="Game" type="Node3D" unique_id=1705245376]
+[node name="DebugArea" type="Node3D" unique_id=1705245376]
 
 [node name="Terrain" type="Node3D" parent="." unique_id=1745975716]
 
@@ -132,14 +132,14 @@ mass = 5.0
 shape = SubResource("BoxShape3D_80nbo")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=765673685]
-material_override = ExtResource("5_lc2xo")
+material_override = ExtResource("5_o15js")
 mesh = SubResource("BoxMesh_e2o6t")
 skeleton = NodePath("../..")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1909294705]
 transform = Transform3D(-4.371139e-08, -0.49999994, 0.86602527, 0, 0.86602527, 0.49999994, -1, 2.1855692e-08, -3.785517e-08, 0, 0, 0)
 shadow_enabled = true
-script = ExtResource("6_vef74")
+script = ExtResource("7_8udyp")
 cycle_time = 300.0
 metadata/_edit_group_ = true
 
@@ -148,10 +148,10 @@ environment = SubResource("Environment_e2o6t")
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1188055744]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.132828, 1.5152328, 2.0628433)
-script = ExtResource("2_e2o6t")
+script = ExtResource("8_ok12a")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=801431455]
-mesh = ExtResource("8_lc2xo")
+mesh = ExtResource("9_qto6q")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=381542418]
 shape = SubResource("CylinderShape3D_80cx4")
@@ -167,27 +167,27 @@ mesh = SubResource("SphereMesh_vef74")
 offset_right = 40.0
 offset_bottom = 23.0
 text = "60"
-script = ExtResource("4_fc0e3")
+script = ExtResource("10_qrnq7")
 
-[node name="Tree" parent="." unique_id=1577974394 instance=ExtResource("5_hve3p")]
+[node name="Tree" parent="." unique_id=1577974394 instance=ExtResource("11_hlprp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 0.5, -3.27)
-layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
+layers = Array[ExtResource("12_fkl13")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
-[node name="Tree2" parent="." unique_id=1004268502 instance=ExtResource("5_hve3p")]
+[node name="Tree2" parent="." unique_id=1004268502 instance=ExtResource("11_hlprp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7563334, 0.50000024, -6.4427013)
-layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
+layers = Array[ExtResource("12_fkl13")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
-[node name="Tree3" parent="." unique_id=2010878669 instance=ExtResource("5_hve3p")]
+[node name="Tree3" parent="." unique_id=2010878669 instance=ExtResource("11_hlprp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3316927, 0.5, -6.311974)
 freeze = true
-layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
+layers = Array[ExtResource("12_fkl13")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
-[node name="Tree4" parent="." unique_id=2015058036 instance=ExtResource("5_hve3p")]
+[node name="Tree4" parent="." unique_id=2015058036 instance=ExtResource("11_hlprp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0403204, 0.5, -4.48404)
 freeze = true
-layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
+layers = Array[ExtResource("12_fkl13")]([SubResource("Resource_iotsf"), SubResource("Resource_lc2xo"), SubResource("Resource_215e1")])
 
-[node name="Tree5" parent="." unique_id=1430450723 instance=ExtResource("5_hve3p")]
+[node name="Tree5" parent="." unique_id=1430450723 instance=ExtResource("11_hlprp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.643475, 0.5, 25.488485)
 freeze = true
-layers = Array[ExtResource("11_iotsf")]([SubResource("Resource_7sc4i"), SubResource("Resource_80cx4"), SubResource("Resource_e8heu")])
+layers = Array[ExtResource("12_fkl13")]([SubResource("Resource_7sc4i"), SubResource("Resource_80cx4"), SubResource("Resource_e8heu")])
