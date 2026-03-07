@@ -16,8 +16,8 @@ var grab_range: float = 2.5
 var drop_range: float = 1.5
 var kp = 400
 var kd = 60
-var rkp = 100
-var rkd = 20
+var rkp = 200
+var rkd = 30
 var _grabbing: bool = false:
 	set(value):
 		if value == false:

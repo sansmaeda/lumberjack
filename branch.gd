@@ -5,7 +5,7 @@ extends Node3D
 
 const CUT_WIDTH: float = 0.05
 const CUT_EPSILON: float = 0.05
-const EDGE_EPSILON: float = 0.5
+const EDGE_EPSILON: float = 0.2
 @export var thickness: float = 0
 @export var length: float = 0
 ## Damage per meter of thickness
@@ -13,7 +13,6 @@ const EDGE_EPSILON: float = 0.5
 @export var inner_material: Material
 @export var outer_material: Material
 var mass: float = 0
-var model: BranchModel
 var _cuts: Array[cut] = []
 
 
@@ -62,24 +61,36 @@ func damage(pos: float, damage: float):
 				old_branch_group.get_parent().add_child(new_branch_group)
 				child_branch.reparent(new_branch_group)
 				new_branch_group.generate()
-				old_branch_group.generate()
+			old_branch_group.generate()
+		
 		# Middle cut
 		else:
-			pass
-			#var new_branch: Branch = duplicate()
-			#for i in get_children():
-				#if i is Branch:
-					#i.free()
-			#print(new_branch.thickness)
-			#new_branch.length = lerpf(0, length, pos)
-			#length -= new_branch.length
-			#get_tree().current_scene.add_child(new_branch)
-			#position -= basis.y * lerpf(0, length, pos)
-			#new_branch.global_position = global_position + basis.y * length/2
-			#new_branch.mass = lerpf(0, mass, pos)
-			#print(new_branch.mass)
-			#mass -= new_branch.mass
-			#new_branch.freeze = false
+			var new_branch_group := BranchGroup.new()
+			var new_branch := Branch.new()
+			new_branch.name = "New Branch"
+			new_branch.thickness = thickness
+			new_branch.length = length * (1-pos)
+			new_branch.toughness = toughness
+			new_branch.inner_material = inner_material
+			new_branch.outer_material = outer_material
+			new_branch.mass = mass * (1-pos)
+			new_branch.global_rotation = global_rotation
+			new_branch_group.add_child(new_branch)
+			old_branch_group.get_parent().add_child(new_branch_group)
+			new_branch.global_position = global_position - global_basis.y * length/2 \
+				+ new_branch.global_basis.y * length * pos \
+				+ new_branch.global_basis.y * new_branch.length/2
+			for child in get_children():
+				child.reparent(new_branch)
+			
+			position -= basis.y * length/2
+			length *= pos
+			position += basis.y * length/2
+			mass *= pos
+			
+			new_branch_group.generate()
+			old_branch_group.generate()
+	
 	else:
 		# Cut mesh generation
 		var mesh = BoxMesh.new()
