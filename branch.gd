@@ -16,7 +16,7 @@ var mass: float = 0
 var _cuts: Array[cut] = []
 
 
-func damage(pos: float, damage: float):
+func damage(pos: float, damage: float) -> void:
 	var target: cut
 	#Find nearby existing cuts or create a new one
 	var handled: bool = false
@@ -74,9 +74,9 @@ func damage(pos: float, damage: float):
 			new_branch.inner_material = inner_material
 			new_branch.outer_material = outer_material
 			new_branch.mass = mass * (1-pos)
-			new_branch.global_rotation = global_rotation
 			new_branch_group.add_child(new_branch)
 			old_branch_group.get_parent().add_child(new_branch_group)
+			new_branch.global_rotation = global_rotation
 			new_branch.global_position = global_position - global_basis.y * length/2 \
 				+ new_branch.global_basis.y * length * pos \
 				+ new_branch.global_basis.y * new_branch.length/2
