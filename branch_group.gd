@@ -26,7 +26,7 @@ func generate() -> void:
 		var mesh = generate_branch_mesh(b.thickness, b.length)
 		var hitbox = BoxShape3D.new()
 		bm_m.mesh = mesh
-		bm_m.mesh.surface_set_material(0,b.inner_material)
+		bm_m.mesh.surface_set_material(0,b.wood_type.inner_material)
 		hitbox.size = Vector3(b.thickness,b.length,b.thickness)
 		bm.shape = hitbox
 	# Calculate mass and center

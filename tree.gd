@@ -40,13 +40,11 @@ func grow():
 	for p in points:
 		for i in randf_range(layer.branch_count.x, layer.branch_count.y):
 			var branch: Branch = Branch.new()
-			var length = randf_range(layer.length_range.x, layer.length_range.y)
-			var thickness = randf_range(layer.thickness_range.x, layer.thickness_range.y)
+			var length := randf_range(layer.length_range.x, layer.length_range.y)
+			var thickness := randf_range(layer.thickness_range.x, layer.thickness_range.y)
 			branch.length = length
 			branch.thickness = thickness
-			branch.inner_material = layer.wood_type.inner_material
-			branch.outer_material = layer.wood_type.outer_material
-			branch.toughness = layer.wood_type.toughness
+			branch.wood_type = layer.wood_type
 			p.add_child(branch)
 			branch.rotation = Vector3.UP + Vector3(
 				randf_range(-layer.max_angle, layer.max_angle),

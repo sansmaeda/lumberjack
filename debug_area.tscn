@@ -10,9 +10,19 @@
 [ext_resource type="Script" uid="uid://bxk55t37vxk7x" path="res://character.gd" id="8_ok12a"]
 [ext_resource type="CylinderMesh" uid="uid://cm7kmoqmymog2" path="res://player.tres" id="9_qto6q"]
 [ext_resource type="Script" uid="uid://blciq0q3jgpf5" path="res://fps.gd" id="10_qrnq7"]
+[ext_resource type="Script" uid="uid://dt5o067mxfs54" path="res://temp_sell.gd" id="11_7fije"]
 [ext_resource type="PackedScene" uid="uid://0smkk3iygctt" path="res://tree.tscn" id="11_hlprp"]
 [ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://tree_layer.gd" id="12_fkl13"]
 [ext_resource type="Resource" uid="uid://dsfp7dlgo5j8g" path="res://tree_data/test_wood.tres" id="13_ln0xw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc2xo"]
+
+[sub_resource type="Sky" id="Sky_80nbo"]
+sky_material = SubResource("ProceduralSkyMaterial_lc2xo")
+
+[sub_resource type="Environment" id="Environment_e2o6t"]
+background_mode = 2
+sky = SubResource("Sky_80nbo")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jktm"]
 size = Vector3(100, 1, 100)
@@ -39,6 +49,12 @@ texture_filter = 2
 material = SubResource("StandardMaterial3D_j5wjh")
 size = Vector3(100, 1, 100)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_80cx4"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_vef74"]
+radius = 0.01
+height = 0.02
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_80nbo"]
 size = Vector3(0.5, 4, 0.5)
 
@@ -46,20 +62,11 @@ size = Vector3(0.5, 4, 0.5)
 material = ExtResource("6_dk0e6")
 size = Vector3(0.5, 4, 0.5)
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc2xo"]
+[sub_resource type="BoxMesh" id="BoxMesh_wx16g"]
 
-[sub_resource type="Sky" id="Sky_80nbo"]
-sky_material = SubResource("ProceduralSkyMaterial_lc2xo")
+[sub_resource type="BoxShape3D" id="BoxShape3D_chs7e"]
 
-[sub_resource type="Environment" id="Environment_e2o6t"]
-background_mode = 2
-sky = SubResource("Sky_80nbo")
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_80cx4"]
-
-[sub_resource type="SphereMesh" id="SphereMesh_vef74"]
-radius = 0.01
-height = 0.02
+[sub_resource type="BoxShape3D" id="BoxShape3D_o15js"]
 
 [sub_resource type="Resource" id="Resource_iotsf"]
 script = ExtResource("12_fkl13")
@@ -113,6 +120,9 @@ metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [node name="DebugArea" type="Node3D" unique_id=1705245376]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1666712909]
+environment = SubResource("Environment_e2o6t")
+
 [node name="Terrain" type="Node3D" parent="." unique_id=1745975716]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Terrain" unique_id=1349561683]
@@ -123,15 +133,38 @@ shape = SubResource("BoxShape3D_7jktm")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/StaticBody3D" unique_id=110429218]
 mesh = SubResource("BoxMesh_vef74")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1031031163]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22155, 6.110093, 0)
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1188055744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.132828, 1.5152328, 2.0628433)
+script = ExtResource("8_ok12a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=801431455]
+mesh = ExtResource("9_qto6q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=381542418]
+shape = SubResource("CylinderShape3D_80cx4")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1334678157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="GrabCursor" type="MeshInstance3D" parent="Player/Camera3D" unique_id=670333317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+mesh = SubResource("SphereMesh_vef74")
+
+[node name="FPS" type="Label" parent="Player" unique_id=1803703828]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "60"
+script = ExtResource("10_qrnq7")
+
+[node name="TestObject" type="RigidBody3D" parent="." unique_id=1031031163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22155, 4.226265, 0)
 rotation_edit_mode = 1
 mass = 5.0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1495243626]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestObject" unique_id=1495243626]
 shape = SubResource("BoxShape3D_80nbo")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=765673685]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestObject" unique_id=765673685]
 material_override = ExtResource("5_o15js")
 mesh = SubResource("BoxMesh_e2o6t")
 skeleton = NodePath("../..")
@@ -143,31 +176,22 @@ script = ExtResource("7_8udyp")
 cycle_time = 300.0
 metadata/_edit_group_ = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1666712909]
-environment = SubResource("Environment_e2o6t")
+[node name="SellStand" type="StaticBody3D" parent="." unique_id=501868838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.682064, 0.75988793, 6.993684)
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1188055744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.132828, 1.5152328, 2.0628433)
-script = ExtResource("8_ok12a")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SellStand" unique_id=1860567148]
+mesh = SubResource("BoxMesh_wx16g")
+skeleton = NodePath("../..")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=801431455]
-mesh = ExtResource("9_qto6q")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SellStand" unique_id=928849059]
+shape = SubResource("BoxShape3D_chs7e")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=381542418]
-shape = SubResource("CylinderShape3D_80cx4")
+[node name="Area3D" type="Area3D" parent="SellStand" unique_id=1089593513]
+script = ExtResource("11_7fije")
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1334678157]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-
-[node name="GrabCursor" type="MeshInstance3D" parent="CharacterBody3D/Camera3D" unique_id=670333317]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
-mesh = SubResource("SphereMesh_vef74")
-
-[node name="FPS" type="Label" parent="CharacterBody3D" unique_id=1803703828]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "60"
-script = ExtResource("10_qrnq7")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SellStand/Area3D" unique_id=1856675847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.63424563, 0)
+shape = SubResource("BoxShape3D_o15js")
 
 [node name="Tree" parent="." unique_id=1577974394 instance=ExtResource("11_hlprp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.815, 0.5, -3.27)
@@ -193,3 +217,5 @@ layers = Array[ExtResource("12_fkl13")]([SubResource("Resource_iotsf"), SubResou
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.643475, 0.5, 25.488485)
 freeze = true
 layers = Array[ExtResource("12_fkl13")]([SubResource("Resource_7sc4i"), SubResource("Resource_80cx4"), SubResource("Resource_e8heu")])
+
+[connection signal="body_shape_entered" from="SellStand/Area3D" to="SellStand/Area3D" method="_on_body_shape_entered"]

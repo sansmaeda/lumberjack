@@ -37,17 +37,7 @@ func _ready():
 
 
 func _process(delta):
-	var input: Vector3 = Vector3(
-		Input.get_axis("left","right"),
-		0,
-		Input.get_axis("forward","backward")
-	)
-	if(input.length() > 1):
-		input = input.normalized()
-	velocity.x = input.rotated(Vector3.UP, rotation.y).x * speed
-	velocity.z = input.rotated(Vector3.UP, rotation.y).z * speed
-	velocity += get_gravity() * delta
-	move_and_slide()
+	
 	
 	var motion = Vector2(
 		Input.get_axis("look_left","look_right"),
@@ -62,9 +52,22 @@ func _process(delta):
 		$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
 
 
-func _physics_process(_delta):
+func _physics_process(delta):
+	var input: Vector3 = Vector3(
+		Input.get_axis("left","right"),
+		0,
+		Input.get_axis("forward","backward")
+	)
+	if(input.length() > 1):
+		input = input.normalized()
+	velocity.x = input.rotated(Vector3.UP, rotation.y).x * speed
+	velocity.z = input.rotated(Vector3.UP, rotation.y).z * speed
+	velocity += get_gravity() * delta
+	move_and_slide()
 	if(_grabbing):
-		#Position
+		var standing_on_object: bool = false
+		
+		# Position
 		var measured = _grabbing_point.global_position
 		var desired = $Camera3D/GrabCursor.global_position
 		var accel_p = desired - measured
@@ -76,7 +79,7 @@ func _physics_process(_delta):
 			force = force.normalized() * max_grab_force
 		_grabbing_object.apply_central_force(force)
 		
-		#Rotation
+		# Rotation
 		measured = _grabbing_point.global_basis.get_rotation_quaternion()
 		desired = $Camera3D/GrabCursor.global_basis.get_rotation_quaternion()
 		var error: Quaternion = desired * measured.inverse()
@@ -127,7 +130,6 @@ func _unhandled_input(event):
 		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
 		var result = space_state.intersect_ray(query)
 		if result and result.collider is BranchGroup:
-			pass
 			var collider: BranchGroup = result.collider
 			var shape_id = result.shape
 			var shape_owner = collider.shape_find_owner(shape_id)

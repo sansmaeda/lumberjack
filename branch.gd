@@ -6,19 +6,17 @@ extends Node3D
 const CUT_WIDTH: float = 0.05
 const CUT_EPSILON: float = 0.05
 const EDGE_EPSILON: float = 0.2
-@export var thickness: float = 0
-@export var length: float = 0
+var wood_type: WoodType
+var thickness: float = 0
+var length: float = 0
 ## Damage per meter of thickness
-@export var toughness: float = 0
-@export var inner_material: Material
-@export var outer_material: Material
 var mass: float = 0
 var _cuts: Array[cut] = []
 
 
 func damage(pos: float, damage: float) -> void:
 	var target: cut
-	#Find nearby existing cuts or create a new one
+	# Find nearby existing cuts or create a new one
 	var handled: bool = false
 	for c in _cuts:
 		if abs(c.position - pos) < CUT_EPSILON:
@@ -32,18 +30,12 @@ func damage(pos: float, damage: float) -> void:
 		_cuts.append(target)
 	target.progress += damage
 	
-	if target.progress >= thickness * toughness:
+	if target.progress >= thickness * wood_type.toughness:
 		for c in _cuts:
 			c.cut_mark.free()
 		_cuts = []
 		
-		var old_branch_group: BranchGroup
-		var temp = self
-		while(true):
-				temp = temp.get_parent()
-				if temp is BranchGroup:
-					old_branch_group = temp
-					break
+		var old_branch_group := get_branch_group()
 		
 		# Bottom cut
 		if pos * length < EDGE_EPSILON:
@@ -70,9 +62,7 @@ func damage(pos: float, damage: float) -> void:
 			new_branch.name = "New Branch"
 			new_branch.thickness = thickness
 			new_branch.length = length * (1-pos)
-			new_branch.toughness = toughness
-			new_branch.inner_material = inner_material
-			new_branch.outer_material = outer_material
+			new_branch.wood_type = wood_type
 			new_branch.mass = mass * (1-pos)
 			new_branch_group.add_child(new_branch)
 			old_branch_group.get_parent().add_child(new_branch_group)
@@ -94,7 +84,7 @@ func damage(pos: float, damage: float) -> void:
 	else:
 		# Cut mesh generation
 		var mesh = BoxMesh.new()
-		var width_z: float = lerpf(0, thickness+CUT_WIDTH, target.progress / (thickness * toughness))
+		var width_z: float = lerpf(0, thickness+CUT_WIDTH, target.progress / (thickness * wood_type.toughness))
 		mesh.size = Vector3(thickness+CUT_WIDTH,CUT_WIDTH,width_z)
 		var mat = StandardMaterial3D.new()
 		mat.albedo_color = Color.BLACK
@@ -108,6 +98,37 @@ func damage(pos: float, damage: float) -> void:
 			)
 		target.cut_mark.position.z = -thickness/2-CUT_WIDTH/2+width_z/2
 		# TODO Cut mark rotation
+
+
+func sell() -> void:
+	var old_branch_group := get_branch_group()
+	var had_children := false
+	for child_branch in get_children():
+		var new_branch_group := BranchGroup.new()
+		old_branch_group.get_parent().add_child(new_branch_group)
+		child_branch.reparent(new_branch_group)
+		new_branch_group.generate()
+		had_children = true
+	var value: float = wood_type.value * thickness * thickness * length
+	print("Sold for ", value)
+	if get_parent() is BranchGroup && !had_children:
+		old_branch_group.queue_free()
+	else:
+		pass
+	remove_child(self)
+	queue_free()
+	old_branch_group.generate()
+
+
+func get_branch_group() -> BranchGroup:
+	var ret: BranchGroup
+	var temp = self
+	while(true):
+			temp = temp.get_parent()
+			if temp is BranchGroup:
+				ret = temp
+				break
+	return ret
 
 
 class cut:
