@@ -115,7 +115,7 @@ func sell() -> void:
 		old_branch_group.queue_free()
 	else:
 		pass
-	remove_child(self)
+	get_parent().remove_child(self)
 	queue_free()
 	old_branch_group.generate()
 

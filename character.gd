@@ -21,10 +21,12 @@ var rkd = 30
 var _grabbing: bool = false:
 	set(value):
 		if value == false:
-			_grabbing_object.can_sleep = true
-			_grabbing_object = null
+			if !is_instance_valid(_grabbing_object):
+				return
 			_grabbing_point.queue_free()
 			_grabbing_point = null
+			_grabbing_object.can_sleep = true
+			_grabbing_object = null
 			$Camera3D/GrabCursor.rotation = Vector3(0,0,0)
 		$Camera3D/GrabCursor.visible = value
 		_grabbing = value
@@ -37,8 +39,6 @@ func _ready():
 
 
 func _process(delta):
-	
-	
 	var motion = Vector2(
 		Input.get_axis("look_left","look_right"),
 		Input.get_axis("look_up","look_down"),
@@ -65,40 +65,7 @@ func _physics_process(delta):
 	velocity += get_gravity() * delta
 	move_and_slide()
 	if(_grabbing):
-		var standing_on_object: bool = false
-		
-		# Position
-		var measured = _grabbing_point.global_position
-		var desired = $Camera3D/GrabCursor.global_position
-		var accel_p = desired - measured
-		var accel_d = -_grabbing_object.linear_velocity
-		var accel = accel_p * kp + accel_d * kd
-		# F=ma
-		var force = accel * _grabbing_object.mass
-		if force.length() > max_grab_force:
-			force = force.normalized() * max_grab_force
-		_grabbing_object.apply_central_force(force)
-		
-		# Rotation
-		measured = _grabbing_point.global_basis.get_rotation_quaternion()
-		desired = $Camera3D/GrabCursor.global_basis.get_rotation_quaternion()
-		var error: Quaternion = desired * measured.inverse()
-		if error.w < 0:
-			error = -error
-		var axis: Vector3 = error.get_axis()
-		var angle: float = error.get_angle()
-		var angular_error: Vector3 = axis * angle
-		var rot_p = angular_error
-		var rot_d = -_grabbing_object.angular_velocity
-		var rot = rot_p * rkp + rot_d * rkd
-		var inertia = _grabbing_object.get_inverse_inertia_tensor().inverse()
-		var torque: Vector3 = rot * inertia
-		if torque.length() > max_grab_torque:
-			torque = torque.normalized() * max_grab_torque
-		_grabbing_object.apply_torque(torque)
-		
-		if _grabbing_point.global_position.distance_to($Camera3D/GrabCursor.global_position) > drop_range:
-				_grabbing = false
+		_handle_grab()
 
 
 func _unhandled_input(event):
@@ -159,3 +126,43 @@ func _unhandled_input(event):
 	elif event.is_action("near"):
 		$Camera3D/GrabCursor.position.z += 0.1
 		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)
+
+func _handle_grab():
+	if !is_instance_valid(_grabbing_object):
+		_grabbing_object = null
+		_grabbing = false
+		return
+	# var standing_on_object: bool = false
+	
+	# Position
+	var measured = _grabbing_point.global_position
+	var desired = $Camera3D/GrabCursor.global_position
+	var accel_p = desired - measured
+	var accel_d = -_grabbing_object.linear_velocity
+	var accel = accel_p * kp + accel_d * kd
+	# F=ma
+	var force = accel * _grabbing_object.mass
+	if force.length() > max_grab_force:
+		force = force.normalized() * max_grab_force
+	_grabbing_object.apply_central_force(force)
+	
+	# Rotation
+	measured = _grabbing_point.global_basis.get_rotation_quaternion()
+	desired = $Camera3D/GrabCursor.global_basis.get_rotation_quaternion()
+	var error: Quaternion = desired * measured.inverse()
+	if error.w < 0:
+		error = -error
+	var axis: Vector3 = error.get_axis()
+	var angle: float = error.get_angle()
+	var angular_error: Vector3 = axis * angle
+	var rot_p = angular_error
+	var rot_d = -_grabbing_object.angular_velocity
+	var rot = rot_p * rkp + rot_d * rkd
+	var inertia = _grabbing_object.get_inverse_inertia_tensor().inverse()
+	var torque: Vector3 = rot * inertia
+	if torque.length() > max_grab_torque:
+		torque = torque.normalized() * max_grab_torque
+	_grabbing_object.apply_torque(torque)
+	
+	if _grabbing_point.global_position.distance_to($Camera3D/GrabCursor.global_position) > drop_range:
+			_grabbing = false
