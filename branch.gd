@@ -3,12 +3,14 @@ extends Node3D
 ## Class for branches held under a [BranchGroup].
 
 
+enum {CLOSED, TOP_OPEN, BOTTOM_OPEN, BOTH_OPEN}
 const CUT_WIDTH: float = 0.05
 const CUT_EPSILON: float = 0.05
 const EDGE_EPSILON: float = 0.2
 var wood_type: WoodType
 var thickness: float = 0
 var length: float = 0
+var state: int = CLOSED
 ## Damage per meter of thickness
 var mass: float = 0
 var _cuts: Array[cut] = []
@@ -58,8 +60,8 @@ func damage(pos: float, damage: float) -> void:
 		# Middle cut
 		else:
 			var new_branch_group := BranchGroup.new()
+			new_branch_group.name = "New Branch Group"
 			var new_branch := Branch.new()
-			new_branch.name = "New Branch"
 			new_branch.thickness = thickness
 			new_branch.length = length * (1-pos)
 			new_branch.wood_type = wood_type
@@ -81,7 +83,7 @@ func damage(pos: float, damage: float) -> void:
 			new_branch_group.generate()
 			old_branch_group.generate()
 	
-	else:
+	else: # target.progress < thickness * wood_type.toughness
 		# Cut mesh generation
 		var mesh = BoxMesh.new()
 		var width_z: float = lerpf(0, thickness+CUT_WIDTH, target.progress / (thickness * wood_type.toughness))
@@ -102,19 +104,15 @@ func damage(pos: float, damage: float) -> void:
 
 func sell() -> void:
 	var old_branch_group := get_branch_group()
-	var had_children := false
 	for child_branch in get_children():
 		var new_branch_group := BranchGroup.new()
 		old_branch_group.get_parent().add_child(new_branch_group)
 		child_branch.reparent(new_branch_group)
 		new_branch_group.generate()
-		had_children = true
 	var value: float = wood_type.value * thickness * thickness * length
-	print("Sold for ", value)
-	if get_parent() is BranchGroup && !had_children:
+	GLOBAL.money += value
+	if get_parent() is BranchGroup:
 		old_branch_group.queue_free()
-	else:
-		pass
 	get_parent().remove_child(self)
 	queue_free()
 	old_branch_group.generate()

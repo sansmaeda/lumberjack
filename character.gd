@@ -92,6 +92,8 @@ func _unhandled_input(event):
 			_grabbing = false
 	
 	elif event.is_action_pressed("cut"):
+		if _grabbing:
+			return
 		var forward = -$Camera3D.global_basis.z.normalized()
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
@@ -127,6 +129,7 @@ func _unhandled_input(event):
 		$Camera3D/GrabCursor.position.z += 0.1
 		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)
 
+## Called in _physics_process()
 func _handle_grab():
 	if !is_instance_valid(_grabbing_object):
 		_grabbing_object = null

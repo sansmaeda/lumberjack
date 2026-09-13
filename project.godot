@@ -20,6 +20,10 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=60
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://d1si123ji5251"
+
 [debug]
 
 gdscript/warnings/shadowed_variable=0
