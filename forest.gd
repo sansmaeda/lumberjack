@@ -1,7 +1,7 @@
 extends Area3D
 class_name Forest
 
-@export var tree: WoodType
+@export var tree: TreeType
 
 
 func _ready():
