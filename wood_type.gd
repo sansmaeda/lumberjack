@@ -11,3 +11,5 @@ extends Resource
 @export var toughness: float = 10
 ## Sell value per cubic meter
 @export var value: float = 10
+## Minimum distance from other trees
+@export var min_distance: float = 2
