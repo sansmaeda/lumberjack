@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://tree_layer.gd" id="12_fkl13"]
 [ext_resource type="Resource" uid="uid://dsfp7dlgo5j8g" path="res://tree_data/test_wood.tres" id="13_ln0xw"]
 [ext_resource type="Script" uid="uid://udwpk181iuwl" path="res://temp_money.gd" id="14_wx16g"]
+[ext_resource type="Script" uid="uid://6xxieokesqjf" path="res://forest.gd" id="15_wx16g"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc2xo"]
 
@@ -122,6 +123,15 @@ max_angle = 1.0
 length_range = Vector2(1, 2)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
+[sub_resource type="LabelSettings" id="LabelSettings_1omxj"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_7fije"]
+font_size = 32
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wa6is"]
+size = Vector3(12.76, 6.38, 9.115)
+
 [node name="DebugArea" type="Node3D" unique_id=1705245376]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1666712909]
@@ -207,16 +217,27 @@ freeze = true
 layers = Array[ExtResource("12_fkl13")]([SubResource("Resource_7sc4i"), SubResource("Resource_80cx4"), SubResource("Resource_e8heu")])
 
 [node name="Money" type="Label" parent="." unique_id=1942747104]
-offset_top = 20.0
 offset_right = 40.0
-offset_bottom = 43.0
+offset_bottom = 45.0
 text = "$0"
+label_settings = SubResource("LabelSettings_1omxj")
 script = ExtResource("14_wx16g")
 
 [node name="FPS" type="Label" parent="." unique_id=1803703828]
+visible = false
 offset_right = 40.0
 offset_bottom = 23.0
 text = "60"
+label_settings = SubResource("LabelSettings_7fije")
 script = ExtResource("10_qrnq7")
+
+[node name="Forest" type="Area3D" parent="." unique_id=2104926754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.907299, 1.5333557, 0)
+script = ExtResource("15_wx16g")
+tree = ExtResource("13_ln0xw")
+metadata/_custom_type_script = "uid://6xxieokesqjf"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Forest" unique_id=532930120]
+shape = SubResource("BoxShape3D_wa6is")
 
 [connection signal="body_shape_entered" from="SellStand/Area3D" to="SellStand/Area3D" method="_on_body_shape_entered"]

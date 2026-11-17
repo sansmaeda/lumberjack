@@ -1,6 +1,7 @@
 class_name WoodType
 extends Resource
 
+@export var resource: PackedScene
 @export var inner_material: Material
 @export var outer_material: Material
 @export var bark_thickness: float = 0.1
