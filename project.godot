@@ -33,10 +33,6 @@ gdscript/warnings/shadowed_variable_base_class=0
 
 window/vsync/vsync_mode=0
 
-[filesystem]
-
-import/blender/enabled=false
-
 [input]
 
 cut={

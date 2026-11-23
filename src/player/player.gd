@@ -14,6 +14,7 @@ const _CONTROLLER_SENS: float = PI
 @onready var grab_point = $Camera3D/GrabPoint
 @onready var grab_cursor = $GrabCursor
 @onready var grab_crosshair = $GrabCrosshair
+
 var grab_range: float = 2.5
 ## Tolerated distance that the player accepts before dropping an object.
 var drop_range: float = 1.5
@@ -33,13 +34,11 @@ var _grabbing: bool = false:
 			grab_point.rotation = Vector3(0,0,0)
 		grab_cursor.visible = value
 		grab_crosshair.visible = value
-		grab_crosshair.position = Vector2(
-			get_window().size.x/2,
-			get_window().size.y/2,
-		)
+		grab_crosshair.position = Vector2(get_window().size)/2
 		_grabbing = value
 var _grabbing_object: RigidBody3D
 var _grabbing_point: Node3D
+@export var can_cut: bool = true
 
 
 func _ready():
@@ -101,8 +100,9 @@ func _unhandled_input(event):
 			_grabbing = false
 	
 	elif event.is_action_pressed("cut"):
-		if _grabbing:
-			return
+		if !can_cut: return
+		if _grabbing: return
+		$AxeAnimator.play("swing")
 		var forward = -$Camera3D.global_basis.z.normalized()
 		var space_state = get_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
