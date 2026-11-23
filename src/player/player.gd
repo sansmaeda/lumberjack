@@ -13,6 +13,7 @@ const _CONTROLLER_SENS: float = PI
 ## Range that the player can initiate a grab from.
 @onready var grab_point = $Camera3D/GrabPoint
 @onready var grab_cursor = $GrabCursor
+@onready var grab_crosshair = $GrabCrosshair
 var grab_range: float = 2.5
 ## Tolerated distance that the player accepts before dropping an object.
 var drop_range: float = 1.5
@@ -31,6 +32,11 @@ var _grabbing: bool = false:
 			_grabbing_object = null
 			grab_point.rotation = Vector3(0,0,0)
 		grab_cursor.visible = value
+		grab_crosshair.visible = value
+		grab_crosshair.position = Vector2(
+			get_window().size.x/2,
+			get_window().size.y/2,
+		)
 		_grabbing = value
 var _grabbing_object: RigidBody3D
 var _grabbing_point: Node3D

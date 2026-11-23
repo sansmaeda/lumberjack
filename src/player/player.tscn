@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bxk55t37vxk7x" path="res://src/player/player.gd" id="1_onrkg"]
 [ext_resource type="CylinderMesh" uid="uid://cm7kmoqmymog2" path="res://src/player/player_mesh.tres" id="2_i3pqv"]
-[ext_resource type="Texture2D" uid="uid://7hyoe3jarqq1" path="res://icon.svg" id="3_mf2ua"]
+[ext_resource type="Texture2D" uid="uid://ddgbhhsrglr6j" path="res://textures/cursor.png" id="3_mf2ua"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_80cx4"]
 
@@ -24,6 +24,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 visible = false
 
+[node name="GrabCrosshair" type="Sprite2D" parent="." unique_id=646000254]
+visible = false
+texture_filter = 1
+texture = ExtResource("3_mf2ua")
+region_enabled = true
+region_rect = Rect2(40, 0, 40, 40)
+
 [node name="GrabCursor" type="Sprite2D" parent="." unique_id=2118861331]
 visible = false
+texture_filter = 1
 texture = ExtResource("3_mf2ua")
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 40)
