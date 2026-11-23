@@ -8,7 +8,7 @@
 script = ExtResource("2_2iaqg")
 wood_type = ExtResource("3_ytlf4")
 branch_count = Vector2i(1, 1)
-thickness_range = Vector2(0.3, 0.5)
+thickness_range = Vector2(0.4, 0.5)
 length_range = Vector2(2, 3)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
@@ -24,6 +24,8 @@ metadata/_custom_type_script = "uid://g2ck5tf874jv"
 [sub_resource type="Resource" id="Resource_ytlf4"]
 script = ExtResource("2_2iaqg")
 wood_type = ExtResource("3_ytlf4")
+max_angle = 1.0
+length_range = Vector2(1.2, 1.5)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
 [node name="TestTree" type="RigidBody3D" unique_id=1375192950]

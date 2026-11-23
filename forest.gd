@@ -8,26 +8,40 @@ func _ready():
 	generate_trees()
 
 
+func _unhandled_input(event):
+	if event.is_action_pressed("debug_generate_forest"):
+		generate_trees()
+
+
 func generate_trees():
 	const MAX_ATTEMPTS: int = 10
 	
 	var spawn := tree.resource
 	var min_dist := tree.min_distance
 	var max_dist := min_dist * 2
-	var box = _get_aabb()
+	var box := _get_aabb()
+	
+	# Delete existing trees
+	for child in get_children():
+		if child is BranchGroup:
+			child.queue_free()
+	await get_tree().process_frame
 	
 	var points: Array[Vector2] = []
 	var active: Array[Vector2] = []
 	
-	var center_2d = Vector2(box.get_center().x, box.get_center().z)
-	var initial_point = _generate_point(center_2d, min_dist, max_dist)
+	# Generate first point
+	var center_2d := Vector2(box.get_center().x, box.get_center().z)
+	var initial_point := _generate_point(center_2d, min_dist, max_dist)
+	points.append(initial_point)
 	active.append(initial_point)
 	
+	# Generate other points
 	while !active.is_empty():
-		var current = active[randi_range(0,active.size()-1)]
+		var current := active[randi_range(0,active.size()-1)]
 		var success := false
 		for i in range(MAX_ATTEMPTS):
-			var test = _generate_point(current, min_dist, max_dist)
+			var test := _generate_point(current, min_dist, max_dist)
 			if _check_point(test, points, min_dist, box):
 				success = true
 				points.append(test)

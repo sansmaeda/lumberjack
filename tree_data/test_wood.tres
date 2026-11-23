@@ -7,5 +7,5 @@
 script = ExtResource("1_4a1jp")
 inner_material = ExtResource("1_3x6i0")
 outer_material = ExtResource("1_3x6i0")
-density = 10.0
+density = 15.0
 metadata/_custom_type_script = "uid://c63wbo8wcp51p"

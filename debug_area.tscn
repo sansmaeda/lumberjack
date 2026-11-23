@@ -4,8 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://ddx7g70w4te17" path="res://textures/forest_ground/forrest_ground_01_arm_1k.png" id="2_7fije"]
 [ext_resource type="Texture2D" uid="uid://bgvj0mm7siwou" path="res://textures/forest_ground/forrest_ground_01_disp_1k.png" id="3_wx16g"]
 [ext_resource type="Texture2D" uid="uid://dskmgfesg5mp2" path="res://textures/forest_ground/forrest_ground_01_nor_gl_1k.png" id="4_chs7e"]
-[ext_resource type="PackedScene" uid="uid://b3pajs081fcpg" path="res://player.tscn" id="5_7fije"]
+[ext_resource type="PackedScene" uid="uid://b3pajs081fcpg" path="res://src/player/player.tscn" id="5_7fije"]
 [ext_resource type="Material" uid="uid://24ct8fhu6f7d" path="res://materials/bark_brown_02.tres" id="5_o15js"]
+[ext_resource type="Material" uid="uid://50ophr46ot12" path="res://materials/forest_ground.tres" id="5_wx16g"]
 [ext_resource type="Material" uid="uid://d0jek0q2dq2q7" path="res://materials/plywood.tres" id="6_dk0e6"]
 [ext_resource type="Script" uid="uid://btu5iym5mfq7a" path="res://sun.gd" id="7_8udyp"]
 [ext_resource type="Script" uid="uid://blciq0q3jgpf5" path="res://fps.gd" id="10_qrnq7"]
@@ -48,6 +49,15 @@ texture_filter = 2
 material = SubResource("StandardMaterial3D_j5wjh")
 size = Vector3(100, 1, 100)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_wa6is"]
+radius = 10.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_wa6is"]
+material = ExtResource("5_wx16g")
+radius = 10.0
+height = 10.0
+is_hemisphere = true
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_80nbo"]
 size = Vector3(0.5, 4, 0.5)
 
@@ -80,6 +90,10 @@ font_size = 32
 [sub_resource type="BoxShape3D" id="BoxShape3D_wa6is"]
 size = Vector3(12.76, 6.38, 9.115)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wa6is"]
+height = 5.822
+radius = 9.417
+
 [node name="DebugArea" type="Node3D" unique_id=1705245376]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1666712909]
@@ -87,13 +101,23 @@ environment = SubResource("Environment_e2o6t")
 
 [node name="Terrain" type="Node3D" parent="." unique_id=1745975716]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Terrain" unique_id=1349561683]
+[node name="Floor" type="StaticBody3D" parent="Terrain" unique_id=1349561683]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D" unique_id=3877447]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Floor" unique_id=3877447]
 shape = SubResource("BoxShape3D_7jktm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/StaticBody3D" unique_id=110429218]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/Floor" unique_id=110429218]
 mesh = SubResource("BoxMesh_vef74")
+
+[node name="Hill" type="StaticBody3D" parent="Terrain" unique_id=1185663073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.861466, -5.956446, 1.4178715)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/Hill" unique_id=1869403826]
+shape = SubResource("SphereShape3D_wa6is")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Terrain/Hill" unique_id=2121806216]
+mesh = SubResource("SphereMesh_wa6is")
 
 [node name="Player" parent="." unique_id=886912135 instance=ExtResource("5_7fije")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.132828, 1.5152328, 2.0628433)
@@ -161,6 +185,13 @@ tree = ExtResource("13_4b7mq")
 metadata/_custom_type_script = "uid://6xxieokesqjf"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Forest" unique_id=532930120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.63809, 1.9073486e-06, -8.937584)
 shape = SubResource("BoxShape3D_wa6is")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Forest" unique_id=232412387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.84195, 0, 1.4041972)
+shape = SubResource("CylinderShape3D_wa6is")
+debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [connection signal="body_shape_entered" from="SellStand/Area3D" to="SellStand/Area3D" method="_on_body_shape_entered"]

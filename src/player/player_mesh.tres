@@ -1,0 +1,6 @@
+[gd_resource type="CylinderMesh" format=3 uid="uid://cm7kmoqmymog2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rxibo"]
+
+[resource]
+material = SubResource("StandardMaterial3D_rxibo")

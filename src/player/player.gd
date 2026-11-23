@@ -11,6 +11,8 @@ const _CONTROLLER_SENS: float = PI
 ## Maximum torque that the player can apply when grabbing.
 @export var max_grab_torque: float = 75
 ## Range that the player can initiate a grab from.
+@onready var grab_point = $Camera3D/GrabPoint
+@onready var grab_cursor = $GrabCursor
 var grab_range: float = 2.5
 ## Tolerated distance that the player accepts before dropping an object.
 var drop_range: float = 1.5
@@ -27,8 +29,8 @@ var _grabbing: bool = false:
 			_grabbing_point = null
 			_grabbing_object.can_sleep = true
 			_grabbing_object = null
-			$Camera3D/GrabCursor.rotation = Vector3(0,0,0)
-		$Camera3D/GrabCursor.visible = value
+			grab_point.rotation = Vector3(0,0,0)
+		grab_cursor.visible = value
 		_grabbing = value
 var _grabbing_object: RigidBody3D
 var _grabbing_point: Node3D
@@ -44,8 +46,8 @@ func _process(delta):
 		Input.get_axis("look_up","look_down"),
 	) * _CONTROLLER_SENS * delta
 	if Input.is_action_pressed("rotate") and _grabbing:
-		$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.x, -motion.y)
-		$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.y, -motion.x)
+		grab_point.global_rotate($Camera3D.global_basis.x, -motion.y)
+		grab_point.global_rotate($Camera3D.global_basis.y, -motion.x)
 	else:
 		$Camera3D.rotation.x -= motion.y
 		rotation.y -= motion.x
@@ -66,6 +68,7 @@ func _physics_process(delta):
 	move_and_slide()
 	if(_grabbing):
 		_handle_grab()
+		_handle_grab_cursor()
 
 
 func _unhandled_input(event):
@@ -83,7 +86,7 @@ func _unhandled_input(event):
 			_grabbing_object.add_child(_grabbing_point)
 			_grabbing_point.global_position = result["position"]
 			_grabbing_point.global_rotation = $Camera3D.global_rotation
-			$Camera3D/GrabCursor.global_position = result["position"]
+			grab_point.global_position = result["position"]
 			_grabbing_object.can_sleep = false
 			_grabbing = true
 	
@@ -114,20 +117,20 @@ func _unhandled_input(event):
 	
 	elif event is InputEventMouseMotion:
 		if Input.is_action_pressed("rotate") and _grabbing:
-			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.x, -event.relative.y / 1000)
-			$Camera3D/GrabCursor.global_rotate($Camera3D.global_basis.y, -event.relative.x / 1000)
+			grab_point.global_rotate($Camera3D.global_basis.x, -event.relative.y / 1000)
+			grab_point.global_rotate($Camera3D.global_basis.y, -event.relative.x / 1000)
 		else:
 			$Camera3D.rotation.x -= event.relative.y / 1000
 			rotation.y -= event.relative.x / 1000
 			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
 	
 	elif event.is_action("away"):
-		$Camera3D/GrabCursor.position.z -= 0.1
-		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)
+		grab_point.position.z -= 0.1
+		grab_point.position.z = clamp(grab_point.position.z, -grab_range, -1)
 	
 	elif event.is_action("near"):
-		$Camera3D/GrabCursor.position.z += 0.1
-		$Camera3D/GrabCursor.position.z = clamp($Camera3D/GrabCursor.position.z, -grab_range, -1)
+		grab_point.position.z += 0.1
+		grab_point.position.z = clamp(grab_point.position.z, -grab_range, -1)
 
 ## Called in _physics_process()
 func _handle_grab():
@@ -137,9 +140,9 @@ func _handle_grab():
 		return
 	# var standing_on_object: bool = false
 	
-	# Position
+	# Position PID
 	var measured = _grabbing_point.global_position
-	var desired = $Camera3D/GrabCursor.global_position
+	var desired = grab_point.global_position
 	var accel_p = desired - measured
 	var accel_d = -_grabbing_object.linear_velocity
 	var accel = accel_p * kp + accel_d * kd
@@ -149,9 +152,9 @@ func _handle_grab():
 		force = force.normalized() * max_grab_force
 	_grabbing_object.apply_central_force(force)
 	
-	# Rotation
+	# Rotation PID
 	measured = _grabbing_point.global_basis.get_rotation_quaternion()
-	desired = $Camera3D/GrabCursor.global_basis.get_rotation_quaternion()
+	desired = grab_point.global_basis.get_rotation_quaternion()
 	var error: Quaternion = desired * measured.inverse()
 	if error.w < 0:
 		error = -error
@@ -167,5 +170,11 @@ func _handle_grab():
 		torque = torque.normalized() * max_grab_torque
 	_grabbing_object.apply_torque(torque)
 	
-	if _grabbing_point.global_position.distance_to($Camera3D/GrabCursor.global_position) > drop_range:
+	if _grabbing_point.global_position.distance_to(grab_point.global_position) > drop_range:
 			_grabbing = false
+
+
+func _handle_grab_cursor():
+	if !is_instance_valid(_grabbing_point): return
+	grab_cursor.position = $Camera3D.unproject_position(_grabbing_point.global_position)
+	grab_cursor.visible = !$Camera3D.is_position_behind(_grabbing_point.global_position)
