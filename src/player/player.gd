@@ -2,6 +2,7 @@ extends CharacterBody3D
 ## The player character.
 
 const _CONTROLLER_SENS: float = PI
+
 ## Move speed.
 @export var speed: float = 3
 ## Height at the apex of the jump.
@@ -9,12 +10,14 @@ const _CONTROLLER_SENS: float = PI
 ## Maximum force that the player can apply when grabbing.
 @export var max_grab_force: float = 200
 ## Maximum torque that the player can apply when grabbing.
-@export var max_grab_torque: float = 75
-## Range that the player can initiate a grab from.
+@export var max_grab_torque: float = 20
+@export var can_cut: bool = true
+
 @onready var grab_point = $Camera3D/GrabPoint
 @onready var grab_cursor = $GrabCursor
 @onready var grab_crosshair = $GrabCrosshair
 
+## Range that the player can initiate a grab from.
 var grab_range: float = 2.5
 ## Tolerated distance that the player accepts before dropping an object.
 var drop_range: float = 1.5
@@ -24,12 +27,12 @@ var rkp = 200
 var rkd = 30
 var _grabbing: bool = false:
 	set(value):
-		if value == false:
-			if !is_instance_valid(_grabbing_object):
-				return
-			_grabbing_point.queue_free()
+		if _grabbing and value == false:
+			if is_instance_valid(_grabbing_point):
+				_grabbing_point.queue_free()
 			_grabbing_point = null
-			_grabbing_object.can_sleep = true
+			if is_instance_valid(_grabbing_object):
+				_grabbing_object.can_sleep = true
 			_grabbing_object = null
 			grab_point.rotation = Vector3(0,0,0)
 		grab_cursor.visible = value
@@ -38,7 +41,6 @@ var _grabbing: bool = false:
 		_grabbing = value
 var _grabbing_object: RigidBody3D
 var _grabbing_point: Node3D
-@export var can_cut: bool = true
 
 
 func _ready():
@@ -46,6 +48,9 @@ func _ready():
 
 
 func _process(delta):
+	if _grabbing && !is_instance_valid(_grabbing_object): 
+		_grabbing = false
+	
 	var motion = Vector2(
 		Input.get_axis("look_left","look_right"),
 		Input.get_axis("look_up","look_down"),
@@ -130,11 +135,11 @@ func _unhandled_input(event):
 			rotation.y -= event.relative.x / 1000
 			$Camera3D.rotation.x = clampf($Camera3D.rotation.x, -PI/2, PI/2)
 	
-	elif event.is_action("away"):
+	elif event.is_action_pressed("away"):
 		grab_point.position.z -= 0.1
 		grab_point.position.z = clamp(grab_point.position.z, -grab_range, -1)
 	
-	elif event.is_action("near"):
+	elif event.is_action_pressed("near"):
 		grab_point.position.z += 0.1
 		grab_point.position.z = clamp(grab_point.position.z, -grab_range, -1)
 
@@ -172,6 +177,7 @@ func _handle_grab():
 	var rot = rot_p * rkp + rot_d * rkd
 	var inertia = _grabbing_object.get_inverse_inertia_tensor().inverse()
 	var torque: Vector3 = rot * inertia
+	print(torque.length())
 	if torque.length() > max_grab_torque:
 		torque = torque.normalized() * max_grab_torque
 	_grabbing_object.apply_torque(torque)

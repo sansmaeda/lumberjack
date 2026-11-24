@@ -15,7 +15,7 @@ metadata/_custom_type_script = "uid://g2ck5tf874jv"
 [sub_resource type="Resource" id="Resource_2iaqg"]
 script = ExtResource("2_2iaqg")
 wood_type = ExtResource("3_ytlf4")
-max_angle = 0.5
+max_angle = 0.8028514559173916
 branch_count = Vector2i(2, 3)
 thickness_range = Vector2(0.3, 0.4)
 length_range = Vector2(1, 2)
@@ -24,7 +24,7 @@ metadata/_custom_type_script = "uid://g2ck5tf874jv"
 [sub_resource type="Resource" id="Resource_ytlf4"]
 script = ExtResource("2_2iaqg")
 wood_type = ExtResource("3_ytlf4")
-max_angle = 1.0
+max_angle = 1.2217304763960306
 length_range = Vector2(1.2, 1.5)
 metadata/_custom_type_script = "uid://g2ck5tf874jv"
 
