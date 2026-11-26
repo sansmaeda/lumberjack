@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="TreeType" format=3 uid="uid://cn6y6axjnvcb1"]
 
 [ext_resource type="PackedScene" uid="uid://nsronpsbngcb" path="res://tree_data/test_tree.tscn" id="1_2ponr"]
-[ext_resource type="Script" uid="uid://b8txe5owhsree" path="res://tree_type.gd" id="1_y5n8x"]
+[ext_resource type="Script" uid="uid://b8txe5owhsree" path="res://src/tree_type.gd" id="1_y5n8x"]
 
 [resource]
 script = ExtResource("1_y5n8x")

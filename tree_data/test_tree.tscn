@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://nsronpsbngcb"]
 
-[ext_resource type="Script" uid="uid://ckuhq7jrl3q7n" path="res://tree.gd" id="1_55wsc"]
-[ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://tree_layer.gd" id="2_2iaqg"]
+[ext_resource type="Script" uid="uid://ckuhq7jrl3q7n" path="res://src/tree.gd" id="1_55wsc"]
+[ext_resource type="Script" uid="uid://g2ck5tf874jv" path="res://src/tree_layer.gd" id="2_2iaqg"]
 [ext_resource type="Resource" uid="uid://dcjed3dtakhak" path="res://tree_data/test_wood.tres" id="3_ytlf4"]
 
 [sub_resource type="Resource" id="Resource_rltt8"]

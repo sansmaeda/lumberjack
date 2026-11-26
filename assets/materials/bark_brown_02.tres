@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://24ct8fhu6f7d"]
+
+[ext_resource type="Texture2D" uid="uid://bxqltjnf7gq6i" path="res://assets/textures/bark_brown_02/bark_brown_02_diff_1k.png" id="1_4qlxg"]
+[ext_resource type="Texture2D" uid="uid://hkj2xvhdjxc8" path="res://assets/textures/bark_brown_02/bark_brown_02_arm_1k.png" id="2_ilkcx"]
+[ext_resource type="Texture2D" uid="uid://y015ng6dqfdx" path="res://assets/textures/bark_brown_02/bark_brown_02_disp_1k.png" id="3_ukrpi"]
+[ext_resource type="Texture2D" uid="uid://d0cwpohdi4u57" path="res://assets/textures/bark_brown_02/bark_brown_02_nor_dx_1k.png" id="4_ltj2i"]
+
+[resource]
+albedo_texture = ExtResource("1_4qlxg")
+metallic = 1.0
+metallic_texture = ExtResource("2_ilkcx")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_ilkcx")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("4_ltj2i")
+ao_enabled = true
+ao_texture = ExtResource("2_ilkcx")
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("3_ukrpi")

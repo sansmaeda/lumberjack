@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WoodType" format=3 uid="uid://dcjed3dtakhak"]
 
-[ext_resource type="Material" uid="uid://d0jek0q2dq2q7" path="res://materials/plywood.tres" id="1_3x6i0"]
-[ext_resource type="Script" uid="uid://c63wbo8wcp51p" path="res://wood_type.gd" id="1_4a1jp"]
+[ext_resource type="Material" uid="uid://d0jek0q2dq2q7" path="res://assets/materials/plywood.tres" id="1_3x6i0"]
+[ext_resource type="Script" uid="uid://c63wbo8wcp51p" path="res://src/wood_type.gd" id="1_4a1jp"]
 
 [resource]
 script = ExtResource("1_4a1jp")
