@@ -1,5 +1,5 @@
 extends Button
-@export var game_scene: PackedScene
+@export_file("*.tscn") var game_scene: String
 
 
 func _ready():
@@ -7,4 +7,4 @@ func _ready():
 
 
 func _pressed():
-	get_tree().change_scene_to_packed(game_scene)
+	get_tree().change_scene_to_file(game_scene)

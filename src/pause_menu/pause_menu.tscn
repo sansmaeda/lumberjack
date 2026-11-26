@@ -4,9 +4,10 @@
 [ext_resource type="Script" uid="uid://bjb7hy7td2y6h" path="res://src/pause_menu/unpause.gd" id="2_pklp6"]
 [ext_resource type="Script" uid="uid://btt4bg0clvde5" path="res://src/pause_menu/return.gd" id="3_pklp6"]
 
-[node name="PauseMenu" type="CanvasLayer" unique_id=1146796854]
+[node name="PauseMenu" type="CanvasLayer" unique_id=1146796854 node_paths=PackedStringArray("default_focus")]
 process_mode = 3
 script = ExtResource("1_43r2n")
+default_focus = NodePath("CenterContainer/BoxContainer/Unpause")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1142460008]
 process_mode = 2
@@ -30,3 +31,4 @@ script = ExtResource("2_pklp6")
 layout_mode = 2
 text = "メインメニュー"
 script = ExtResource("3_pklp6")
+menu = "uid://bufk008yov77r"

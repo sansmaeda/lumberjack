@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bufk008yov77r"]
 
 [ext_resource type="Script" uid="uid://bnldxtrhi62j1" path="res://src/main_menu/play.gd" id="1_tlnm8"]
-[ext_resource type="PackedScene" uid="uid://dnma22vcfkr55" path="res://debug_area.tscn" id="2_e0prm"]
 [ext_resource type="Script" uid="uid://bqkl1ndvwp1je" path="res://src/main_menu/quit.gd" id="3_amn4d"]
 
 [node name="MainMenu" type="Node2D" unique_id=555604677]
@@ -28,7 +27,7 @@ focus_neighbor_bottom = NodePath("../Quit")
 focus_next = NodePath("../Quit")
 text = "プレイ"
 script = ExtResource("1_tlnm8")
-game_scene = ExtResource("2_e0prm")
+game_scene = "uid://dnma22vcfkr55"
 
 [node name="Quit" type="Button" parent="CanvasLayer/CenterContainer/BoxContainer" unique_id=798482393]
 layout_mode = 2
