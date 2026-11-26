@@ -18,12 +18,12 @@
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc2xo"]
 
-[sub_resource type="Sky" id="Sky_80nbo"]
+[sub_resource type="Sky" id="Sky_wx16g"]
 sky_material = SubResource("ProceduralSkyMaterial_lc2xo")
 
 [sub_resource type="Environment" id="Environment_e2o6t"]
 background_mode = 2
-sky = SubResource("Sky_80nbo")
+sky = SubResource("Sky_wx16g")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7jktm"]
 size = Vector3(100, 1, 100)
@@ -122,6 +122,7 @@ mesh = SubResource("SphereMesh_wa6is")
 
 [node name="Player" parent="." unique_id=886912135 instance=ExtResource("5_7fije")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.132828, 1.5152328, 2.0628433)
+cut_speed = 1.5
 
 [node name="TestObject" type="RigidBody3D" parent="." unique_id=1031031163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22155, 4.226265, 14.861868)

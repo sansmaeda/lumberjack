@@ -75,8 +75,11 @@ vertical = true
 
 [node name="Label" type="Label" parent="UI/BoxContainer" unique_id=1064063247]
 layout_mode = 2
-text = "木こりゲーム"
+text = "木こりゲーム
+by アレックス"
 label_settings = SubResource("LabelSettings_wa6is")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Play" type="Button" parent="UI/BoxContainer" unique_id=2075579392]
 layout_mode = 2

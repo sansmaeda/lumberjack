@@ -106,26 +106,7 @@ func _unhandled_input(event):
 			_grabbing = false
 	
 	elif event.is_action_pressed("cut"):
-		if !can_cut: return
-		if _grabbing: return
-		$AxeAnimator.play("swing")
-		var forward = -$Camera3D.global_basis.z.normalized()
-		var space_state = get_world_3d().direct_space_state
-		var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
-		var result = space_state.intersect_ray(query)
-		if result and result.collider is BranchGroup:
-			var collider: BranchGroup = result.collider
-			var shape_id = result.shape
-			var shape_owner = collider.shape_find_owner(shape_id)
-			var branch_model = collider.shape_owner_get_owner(shape_owner)
-			if branch_model is BranchModel:
-				var branch: Branch = branch_model.b
-				var branch_bottom = branch.global_position - branch.global_basis.y * branch.length/2
-				var branch_top = branch.global_position + branch.global_basis.y * branch.length/2
-				var point = result.position - branch_bottom
-				var branch_vector = branch_top - branch_bottom
-				var t = point.dot(branch_vector) / branch_vector.length_squared()
-				branch.damage(t, 0.5)
+		_handle_cut()
 	
 	elif event is InputEventMouseMotion:
 		if Input.is_action_pressed("rotate") and _grabbing:
@@ -143,6 +124,34 @@ func _unhandled_input(event):
 	elif event.is_action_pressed("near"):
 		grab_point.position.z += 0.1
 		grab_point.position.z = clamp(grab_point.position.z, -grab_range, -1)
+
+
+func _handle_cut():
+	if !can_cut: return
+	if _grabbing: return
+	can_cut = false
+	$AxeAnimator.play("swing")
+	$AxeAnimator.speed_scale = cut_speed
+	var forward = -$Camera3D.global_basis.z.normalized()
+	var space_state = get_world_3d().direct_space_state
+	var query = PhysicsRayQueryParameters3D.create($Camera3D.global_position, $Camera3D.global_position + forward * grab_range)
+	var result = space_state.intersect_ray(query)
+	if result and result.collider is BranchGroup:
+		var collider: BranchGroup = result.collider
+		var shape_id = result.shape
+		var shape_owner = collider.shape_find_owner(shape_id)
+		var branch_model = collider.shape_owner_get_owner(shape_owner)
+		if branch_model is BranchModel:
+			var branch: Branch = branch_model.b
+			var branch_bottom = branch.global_position - branch.global_basis.y * branch.length/2
+			var branch_top = branch.global_position + branch.global_basis.y * branch.length/2
+			var point = result.position - branch_bottom
+			var branch_vector = branch_top - branch_bottom
+			var t = point.dot(branch_vector) / branch_vector.length_squared()
+			branch.damage(t, 0.5)
+	await get_tree().create_timer(1/cut_speed).timeout
+	can_cut = true
+
 
 ## Called in _physics_process()
 func _handle_grab():

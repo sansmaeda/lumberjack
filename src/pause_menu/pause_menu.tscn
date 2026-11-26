@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://bjb7hy7td2y6h" path="res://src/pause_menu/unpause.gd" id="2_pklp6"]
 [ext_resource type="Script" uid="uid://btt4bg0clvde5" path="res://src/pause_menu/return.gd" id="3_pklp6"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_wa6is"]
+font_size = 32
+
 [node name="PauseMenu" type="CanvasLayer" unique_id=1146796854 node_paths=PackedStringArray("default_focus")]
 process_mode = 3
 script = ExtResource("1_43r2n")
@@ -21,6 +24,13 @@ metadata/_edit_use_anchors_ = true
 [node name="BoxContainer" type="BoxContainer" parent="CenterContainer" unique_id=2038676469]
 layout_mode = 2
 vertical = true
+
+[node name="Label" type="Label" parent="CenterContainer/BoxContainer" unique_id=594128946]
+layout_mode = 2
+text = "一時停止"
+label_settings = SubResource("LabelSettings_wa6is")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Unpause" type="Button" parent="CenterContainer/BoxContainer" unique_id=1956582631]
 layout_mode = 2
