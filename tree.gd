@@ -46,9 +46,11 @@ func grow():
 			branch.thickness = thickness
 			branch.wood_type = layer.wood_type
 			p.add_child(branch)
-			var angle = randf() * layer.max_angle
-			branch.rotation.x = -angle
-			branch.rotation.y = randf() * TAU
+			branch.rotation = Vector3(
+				randf_range(-layer.max_angle, layer.max_angle),
+				randf_range(-layer.max_angle, layer.max_angle),
+				randf_range(-layer.max_angle, layer.max_angle),
+			)
 			if p is Branch:
 				branch.global_position += branch.global_basis.y * length/2 + p.global_basis.y * p.length/2
 			else:

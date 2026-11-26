@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bufk008yov77r"]
+
+[ext_resource type="Script" uid="uid://bnldxtrhi62j1" path="res://src/main_menu/play.gd" id="1_tlnm8"]
+[ext_resource type="PackedScene" uid="uid://dnma22vcfkr55" path="res://debug_area.tscn" id="2_e0prm"]
+[ext_resource type="Script" uid="uid://bqkl1ndvwp1je" path="res://src/main_menu/quit.gd" id="3_amn4d"]
+
+[node name="MainMenu" type="Node2D" unique_id=555604677]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1253638465]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=813526961]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="BoxContainer" type="BoxContainer" parent="CanvasLayer/CenterContainer" unique_id=1688853588]
+layout_mode = 2
+vertical = true
+
+[node name="Play" type="Button" parent="CanvasLayer/CenterContainer/BoxContainer" unique_id=2075579392]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Quit")
+focus_next = NodePath("../Quit")
+text = "プレイ"
+script = ExtResource("1_tlnm8")
+game_scene = ExtResource("2_e0prm")
+
+[node name="Quit" type="Button" parent="CanvasLayer/CenterContainer/BoxContainer" unique_id=798482393]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Play")
+focus_previous = NodePath("../Play")
+text = "終了"
+script = ExtResource("3_amn4d")

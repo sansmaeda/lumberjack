@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://dt5o067mxfs54" path="res://temp_sell.gd" id="11_7fije"]
 [ext_resource type="Resource" uid="uid://cn6y6axjnvcb1" path="res://tree_data/test_tree.tres" id="13_4b7mq"]
 [ext_resource type="Script" uid="uid://udwpk181iuwl" path="res://temp_money.gd" id="14_wx16g"]
+[ext_resource type="PackedScene" uid="uid://dgbmdpcgxuwbv" path="res://src/pause_menu/pause_menu.tscn" id="15_chs7e"]
 [ext_resource type="Script" uid="uid://6xxieokesqjf" path="res://forest.gd" id="15_wx16g"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lc2xo"]
@@ -193,5 +194,8 @@ debug_color = Color(0, 0.6, 0.69803923, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.84195, 0, 1.4041972)
 shape = SubResource("CylinderShape3D_wa6is")
 debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="PauseMenu" parent="." unique_id=1146796854 instance=ExtResource("15_chs7e")]
+visible = false
 
 [connection signal="body_shape_entered" from="SellStand/Area3D" to="SellStand/Area3D" method="_on_body_shape_entered"]

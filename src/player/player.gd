@@ -12,6 +12,7 @@ const _CONTROLLER_SENS: float = PI
 ## Maximum torque that the player can apply when grabbing.
 @export var max_grab_torque: float = 20
 @export var can_cut: bool = true
+@export var cut_speed: float = 1
 
 @onready var grab_point = $Camera3D/GrabPoint
 @onready var grab_cursor = $GrabCursor
@@ -21,7 +22,7 @@ const _CONTROLLER_SENS: float = PI
 var grab_range: float = 2.5
 ## Tolerated distance that the player accepts before dropping an object.
 var drop_range: float = 1.5
-var kp = 400
+var kp = 300
 var kd = 60
 var rkp = 200
 var rkd = 30
@@ -177,7 +178,6 @@ func _handle_grab():
 	var rot = rot_p * rkp + rot_d * rkd
 	var inertia = _grabbing_object.get_inverse_inertia_tensor().inverse()
 	var torque: Vector3 = rot * inertia
-	print(torque.length())
 	if torque.length() > max_grab_torque:
 		torque = torque.normalized() * max_grab_torque
 	_grabbing_object.apply_torque(torque)
@@ -190,3 +190,5 @@ func _handle_grab_cursor():
 	if !is_instance_valid(_grabbing_point): return
 	grab_cursor.position = $Camera3D.unproject_position(_grabbing_point.global_position)
 	grab_cursor.visible = !$Camera3D.is_position_behind(_grabbing_point.global_position)
+	
+	grab_crosshair.position = $Camera3D.unproject_position(grab_point.global_position)

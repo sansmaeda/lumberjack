@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dgbmdpcgxuwbv"]
+
+[ext_resource type="Script" uid="uid://d3oojtn8ne2rn" path="res://src/pause_menu/pause_menu.gd" id="1_43r2n"]
+[ext_resource type="Script" uid="uid://bjb7hy7td2y6h" path="res://src/pause_menu/unpause.gd" id="2_pklp6"]
+[ext_resource type="Script" uid="uid://btt4bg0clvde5" path="res://src/pause_menu/return.gd" id="3_pklp6"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1146796854]
+process_mode = 3
+script = ExtResource("1_43r2n")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1142460008]
+process_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="BoxContainer" type="BoxContainer" parent="CenterContainer" unique_id=2038676469]
+layout_mode = 2
+vertical = true
+
+[node name="Unpause" type="Button" parent="CenterContainer/BoxContainer" unique_id=1956582631]
+layout_mode = 2
+text = "再開"
+script = ExtResource("2_pklp6")
+
+[node name="Return" type="Button" parent="CenterContainer/BoxContainer" unique_id=2117384636]
+layout_mode = 2
+text = "メインメニュー"
+script = ExtResource("3_pklp6")
